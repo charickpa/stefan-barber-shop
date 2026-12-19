@@ -110,73 +110,76 @@ export default function Services() {
   ];
 
   return (
-    <div className="bg-zinc-950 text-zinc-100 min-h-screen py-16 px-4 sm:px-8">
+    <div className="text-white min-h-screen py-12 sm:py-16 px-4 sm:px-8">
       <div className="max-w-6xl mx-auto">
         {/* SECTION HEADER */}
-        <div className="text-center mb-16">
-          <span className="inline-block bg-amber-500/10 text-amber-500 border border-amber-500/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
-            STEFAN MASTER CLUB
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-1.5 vision-glass-subtle text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
+            <span>✦</span>
+            <span>STEFAN MASTER CLUB</span>
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-white drop-shadow-sm">
             {lang === 'en' ? "Barber Services & Pricing in Phuket" : "บริการและราคาตัดผมชายภูเก็ต"}
           </h1>
-          <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-white/75 text-base sm:text-lg max-w-2xl mx-auto">
             {lang === 'en' 
               ? "Professional men's haircut, skin fade, beard grooming, and hair coloring in Bangtao & Cherngtalay, Phuket."
               : "บริการตัดผมชายในภูเก็ต ย่านบางเทา-สุรินทร์-เชิงทะเล ตัดผมสกินเฟด โกนหนวดผ้าร้อน ทำสีผม ด้วยมาตรฐานพรีเมียม"}
           </p>
         </div>
 
-        {/* SERVICES GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        {/* SERVICES GRID (visionOS Spatial Glass Cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           {servicesList.map((service, index) => (
             <div 
               key={index} 
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between hover:border-amber-500/50 transition duration-300 shadow-lg"
+              className="vision-glass vision-card-hover rounded-[28px] p-6 sm:p-7 flex flex-col justify-between"
             >
               <div>
-                <div className="flex justify-between items-start mb-3 gap-2">
-                  <h3 className="text-xl font-bold text-zinc-100">{service.title}</h3>
-                  <span className="text-amber-500 font-extrabold text-lg whitespace-nowrap">{service.price}</span>
+                <div className="flex justify-between items-start mb-3 gap-3">
+                  <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">{service.title}</h3>
+                  <span className="vision-glass-subtle text-amber-300 font-bold text-sm px-3 py-1 rounded-full whitespace-nowrap">
+                    {service.price}
+                  </span>
                 </div>
-                <p className="text-zinc-400 text-sm leading-relaxed mb-6">
+                <p className="text-white/75 text-sm leading-relaxed mb-6">
                   {service.desc}
                 </p>
               </div>
 
-              <div className="flex items-center justify-between border-t border-zinc-800/80 pt-4 text-xs text-zinc-500">
-                <span>⏱️ {service.time}</span>
-                <a 
-                  href="tel:0802210009" 
-                  className="text-amber-500 hover:text-amber-400 font-bold transition"
+              <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xs text-white/60">
+                <span>⏱️ {service.time || (lang === 'en' ? 'Flexible' : 'ตามความเหมาะสม')}</span>
+                <Link
+                  to="/booking"
+                  className="text-amber-300 hover:text-white font-semibold transition"
                 >
-                  {/* {lang === 'en' ? "Call to Book →" : "โทรจองคิว →"} */}
-                </a>
+                  {lang === 'en' ? 'Book →' : 'จองบริการ →'}
+                </Link>
               </div>
             </div>
           ))}
         </div>
 
         {/* BOTTOM CALL TO ACTION */}
-        <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-8 text-center max-w-3xl mx-auto">
-          <h3 className="text-2xl font-bold mb-2">
+        <div className="vision-glass-strong rounded-[32px] p-8 sm:p-10 text-center max-w-3xl mx-auto">
+          <h3 className="text-2xl sm:text-3xl font-bold mb-2 text-white">
             {lang === 'en' ? "Want to book an appointment?" : "ต้องการสำรองคิวตัดผม?"}
           </h3>
-          <p className="text-zinc-400 text-sm mb-6">
+          <p className="text-white/75 text-sm sm:text-base mb-7">
             {lang === 'en' 
-              ? "Call us to reserve your slot in advance to avoid waiting." 
-              : "โทรสำรองคิวก่อนเข้าใช้บริการเพื่อความสะดวกและไม่ต้องรอคอย"}
+              ? "Book online 24/7 or call us directly to reserve your slot." 
+              : "จองคิวออนไลน์ได้ตลอด 24 ชม. หรือโทรสำรองคิวก่อนเข้าใช้บริการเพื่อความสะดวก"}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
             <Link
               to="/booking"
-              className="inline-block bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-8 py-3.5 rounded-xl transition duration-300 shadow-lg shadow-amber-500/10"
+              className="inline-block vision-pill-accent font-bold px-8 py-3.5 rounded-full text-sm sm:text-base"
             >
               📅 {lang === 'en' ? "Book Online Now" : "จองคิวออนไลน์"}
             </Link>
             <a
               href="tel:0802210009"
-              className="inline-block bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-bold px-8 py-3.5 rounded-xl transition duration-300"
+              className="inline-block vision-pill-glass font-semibold px-8 py-3.5 rounded-full text-sm sm:text-base"
             >
               📞 080-221-0009
             </a>

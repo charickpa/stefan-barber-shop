@@ -99,52 +99,53 @@ export default function Gallery() {
   ];
 
   return (
-    <div className="bg-zinc-950 text-zinc-100 min-h-screen py-16 px-4 sm:px-8">
+    <div className="text-white min-h-screen py-12 sm:py-16 px-4 sm:px-8">
       <div className="max-w-6xl mx-auto">
         {/* HEADER */}
-        <div className="text-center mb-16">
-          <span className="inline-block bg-amber-500/10 text-amber-500 border border-amber-500/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
-            STEFAN MASTER CLUB
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-1.5 vision-glass-subtle text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
+            <span>✦</span>
+            <span>STEFAN MASTER CLUB</span>
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            {lang === "en" ? "Our Portfolio" : "ผลงานของเรา"}
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-white drop-shadow-sm">
+            {lang === "en" ? "Our Portfolio" : "ผลงานทรงผมของเรา"}
           </h1>
-          <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-white/75 text-base sm:text-lg max-w-2xl mx-auto">
             {lang === "en"
               ? "Explore haircuts and grooming styles crafted by our professional barbers in Phuket."
-              : "รับชมตัวอย่างทรงผมและสไตล์การแต่งทรงจากช่างตัดผมมืออาชีพของเรา"}
+              : "รับชมตัวอย่างทรงผมและสไตล์การแต่งทรงจากช่างตัดผมมืออาชีพของเราในภูเก็ต"}
           </p>
         </div>
 
-        {/* GALLERY GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* GALLERY GRID (visionOS Floating Media Cards) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {galleryItems.map((item, index) => (
             <div
               key={index}
-              className="group bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition duration-300 shadow-lg"
+              className="group vision-glass vision-card-hover rounded-[28px] p-3.5 flex flex-col"
             >
-              <div className="relative h-72 overflow-hidden">
+              <div className="relative h-64 sm:h-72 rounded-[20px] overflow-hidden border border-white/15">
                 <img
                   src={item.img}
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 group-hover:opacity-60 transition" />
-                <span className="absolute top-4 left-4 bg-zinc-950/80 backdrop-blur-md border border-zinc-700/80 text-amber-500 text-xs font-bold px-3 py-1 rounded-full">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <span className="absolute top-3.5 left-3.5 vision-glass-strong text-amber-300 text-xs font-semibold px-3 py-1 rounded-full">
                   {item.category}
                 </span>
               </div>
-              <div className="p-5">
-                <h3 className="text-lg font-bold text-zinc-100 group-hover:text-amber-400 transition">
+              <div className="px-2 pt-4 pb-1.5 flex items-center justify-between gap-2">
+                <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition">
                   {item.title}
                 </h3>
+                <span className="text-white/40 text-xs">Phuket</span>
               </div>
             </div>
           ))}
         </div>
-       
       </div>
     </div>
   );

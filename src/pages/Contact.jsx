@@ -21,65 +21,87 @@ export default function Contact() {
   const externalMapUrl = "https://www.google.com/maps/search/?api=1&query=322+Moo+2+Srisoontorn+Road+Bangtao+Beach+Cherngtalay+Thalang+Phuket";
 
   return (
-    <div className="bg-zinc-950 text-zinc-100 min-h-screen py-16 px-4 sm:px-8">
+    <div className="text-white min-h-screen py-12 sm:py-16 px-4 sm:px-8">
       <div className="max-w-6xl mx-auto">
         {/* HEADER */}
-        <div className="text-center mb-16">
-          <span className="inline-block bg-amber-500/10 text-amber-500 border border-amber-500/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
-            STEFAN MASTER CLUB
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="inline-flex items-center gap-1.5 vision-glass-subtle text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
+            <span>✦</span>
+            <span>STEFAN MASTER CLUB</span>
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4 text-white drop-shadow-sm">
             {lang === 'en' ? "Contact Us" : "ติดต่อเรา"}
           </h1>
-          <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-white/75 text-base sm:text-lg max-w-2xl mx-auto">
             {lang === 'en'
               ? "Visit our barbershop in Bangtao Beach, Phuket or call us for appointments."
               : "แวะมาหาเราที่หาดบางเทา ภูเก็ต หรือโทรสอบถาม / สำรองคิวล่วงหน้า"}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          {/* LEFT: INFO */}
-          <div className="space-y-6">
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-amber-500/50 transition">
-              <h3 className="text-amber-500 text-sm font-bold uppercase tracking-wider mb-2">📍 {lang === 'en' ? "Location" : "สถานที่ตั้ง"}</h3>
-              <p className="text-zinc-200 font-semibold text-lg mb-1">Stefan Master Club Phuket</p>
-              <p className="text-zinc-400 text-sm leading-relaxed">
-                {t('address')}
-              </p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+          {/* LEFT: visionOS Settings-Style Spatial Info Cards */}
+          <div className="space-y-5">
+            <div className="vision-glass vision-card-hover rounded-[28px] p-6 sm:p-7 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-300/35 flex items-center justify-center text-lg shrink-0">
+                📍
+              </div>
+              <div>
+                <h3 className="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1.5">
+                  {lang === 'en' ? "Location" : "สถานที่ตั้ง"}
+                </h3>
+                <p className="text-white font-bold text-lg mb-1">Stefan Master Club Phuket</p>
+                <p className="text-white/75 text-sm leading-relaxed">
+                  {t('address')}
+                </p>
+              </div>
             </div>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-amber-500/50 transition">
-              <h3 className="text-amber-500 text-sm font-bold uppercase tracking-wider mb-2">📞 {lang === 'en' ? "Phone & Booking" : "เบอร์โทรศัพท์ / จองคิว"}</h3>
-              <a 
-                href="tel:0802210009" 
-                className="text-2xl font-black text-zinc-100 hover:text-amber-400 transition inline-block mb-1"
-              >
-                080-2210009
-              </a>
-              <p className="text-zinc-400 text-xs">
-                {lang === 'en' ? "* Call us directly during operating hours" : "* โทรหาเราโดยตรงในเวลาทำการ"}
-              </p>
+            <div className="vision-glass vision-card-hover rounded-[28px] p-6 sm:p-7 flex items-start gap-4">
+              <div className="w-11 h-11 rounded-full bg-emerald-400/20 border border-emerald-300/35 flex items-center justify-center text-lg shrink-0">
+                📞
+              </div>
+              <div>
+                <h3 className="text-emerald-300 text-xs font-bold uppercase tracking-widest mb-1.5">
+                  {lang === 'en' ? "Phone & Booking" : "เบอร์โทรศัพท์ / จองคิว"}
+                </h3>
+                <a 
+                  href="tel:0802210009" 
+                  className="text-2xl font-bold text-white hover:text-amber-300 transition inline-block mb-1"
+                >
+                  080-221-0009
+                </a>
+                <p className="text-white/60 text-xs">
+                  {lang === 'en' ? "* Call us directly during operating hours" : "* โทรหาเราโดยตรงในเวลาทำการ"}
+                </p>
+              </div>
             </div>
 
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-amber-500/50 transition">
-              <h3 className="text-amber-500 text-sm font-bold uppercase tracking-wider mb-2">⏰ {t('hours')}</h3>
-              <ul className="space-y-2 text-sm text-zinc-300">
-                <li className="flex justify-between border-b border-zinc-800/80 pb-2">
+            <div className="vision-glass vision-card-hover rounded-[28px] p-6 sm:p-7">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-9 h-9 rounded-full bg-sky-400/20 border border-sky-300/35 flex items-center justify-center text-base">
+                  ⏰
+                </div>
+                <h3 className="text-sky-200 text-xs font-bold uppercase tracking-widest">
+                  {t('hours')}
+                </h3>
+              </div>
+              <ul className="space-y-3 text-sm text-white/85">
+                <li className="flex justify-between border-b border-white/15 pb-3">
                   <span>SATURDAY - THURSDAY</span>
-                  <span className="font-bold text-zinc-100">10:00 AM - 07:00 PM</span>
+                  <span className="font-bold text-white">10:00 AM - 07:00 PM</span>
                 </li>
                 <li className="flex justify-between pt-1">
-                  <span className="text-amber-400 font-semibold">FRIDAY</span>
-                  <span className="font-bold text-amber-400">02:00 PM - 07:00 PM</span>
+                  <span className="text-amber-300 font-semibold">FRIDAY</span>
+                  <span className="font-bold text-amber-300">02:00 PM - 07:00 PM</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* RIGHT: MAP */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 h-105 lg:h-130 flex flex-col justify-between shadow-xl">
-            <div className="w-full h-full rounded-xl overflow-hidden border border-zinc-800">
+          {/* RIGHT: MAP WINDOW */}
+          <div className="vision-glass rounded-[32px] p-4 sm:p-5 h-[420px] lg:h-[520px] flex flex-col justify-between">
+            <div className="w-full h-full rounded-[22px] overflow-hidden border border-white/20">
               <iframe
                 title="Stefan Master Club Phuket Location"
                 src={mapSearchUrl}
@@ -95,7 +117,7 @@ export default function Contact() {
                 href={externalMapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-6 py-2.5 rounded-lg text-sm transition shadow-md shadow-amber-500/10"
+                className="inline-block vision-pill-accent font-bold px-6 py-2.5 rounded-full text-sm"
               >
                 🗺️ {lang === 'en' ? "Open in Google Maps" : "เปิดแผนที่ใน Google Maps"}
               </a>

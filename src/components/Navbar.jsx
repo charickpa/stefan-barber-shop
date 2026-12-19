@@ -7,7 +7,6 @@ export default function Navbar() {
   const { lang, toggleLanguage, t } = useLanguage();
   const location = useLocation();
 
-  // เพิ่ม /gallery เข้าไปใน navLinks แล้วครับ
   const navLinks = [
     { path: "/", label: t("home") },
     { path: "/services", label: t("services") },
@@ -17,118 +16,129 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* LOGO */}
-          <Link to="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-            <span className="text-2xl font-black tracking-wider text-amber-500 uppercase">
+    <header className="sticky top-3 sm:top-4 z-50 px-3 sm:px-6">
+      <nav className="max-w-6xl mx-auto vision-glass-strong rounded-full px-4 sm:px-6 h-16 flex items-center justify-between">
+        {/* LOGO */}
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 group"
+          onClick={() => setIsOpen(false)}
+        >
+          <span className="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-sm shadow-inner">
+            💈
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-base sm:text-lg font-bold tracking-wide text-white group-hover:text-amber-300 transition">
               STEFAN BARBER
             </span>
-            <span className="text-xs tracking-widest text-zinc-400 uppercase border-l border-zinc-700 pl-2">
+            <span className="hidden lg:inline-block text-[10px] tracking-[0.2em] text-white/60 uppercase border-l border-white/20 pl-2">
               MASTER CLUB PHUKET
             </span>
-          </Link>
+          </div>
+        </Link>
 
-          {/* DESKTOP MENU */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
-            {navLinks.map((link) => (
+        {/* DESKTOP MENU (visionOS Segmented Glass Pills) */}
+        <div className="hidden md:flex items-center gap-1.5 bg-black/20 border border-white/10 rounded-full p-1">
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.path;
+            return (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-semibold transition-colors ${
-                  location.pathname === link.path
-                    ? "text-amber-500"
-                    : "text-zinc-300 hover:text-amber-400"
+                className={`px-3.5 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all duration-200 ${
+                  isActive
+                    ? "bg-white/22 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]"
+                    : "text-white/75 hover:text-white hover:bg-white/10"
                 }`}
               >
                 {link.label}
               </Link>
-            ))}
-
-            {/* ปุ่มเปลี่ยนภาษา Desktop */}
-            <button
-              onClick={toggleLanguage}
-              className="bg-zinc-900 border border-zinc-700 hover:border-amber-500 text-zinc-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>{lang === "en" ? "TH" : "EN"}</span>
-            </button>
-
-            {/* ปุ่มจองคิว Desktop CTA */}
-            <Link
-              to="/booking"
-              className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-4 py-2 rounded-xl text-xs uppercase tracking-wider transition shadow-md shadow-amber-500/20"
-            >
-              {t("bookNow")}
-            </Link>
-          </div>
-
-          {/* MOBILE BUTTON */}
-          <div className="flex items-center gap-3 md:hidden">
-            {/* ปุ่มเปลี่ยนภาษา Mobile */}
-            <button
-              onClick={toggleLanguage}
-              className="bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md text-xs font-bold cursor-pointer"
-            >
-              {lang === "en" ? "TH" : "EN"}
-            </button>
-
-            {/* ปุ่ม Hamburger Icon */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              type="button"
-              className="text-zinc-400 hover:text-amber-500 focus:outline-none p-2"
-              aria-label="Toggle Menu"
-            >
-              <svg className="h-6 w-6 fill-current" viewBox="0 0 24 24">
-                {isOpen ? (
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M18.278 16.864a1 1 0 0 1-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 0 1-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 0 1 1.414-1.414l4.829 4.828 4.828-4.828a1 1 0 1 1 1.414 1.414l-4.828 4.829 4.828 4.828z"
-                  />
-                ) : (
-                  <path
-                    fillRule="evenodd"
-                    d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
-
+            );
+          })}
         </div>
-      </div>
 
-      {/* MOBILE DROPDOWN MENU */}
+        {/* DESKTOP ACTIONS */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <button
+            onClick={toggleLanguage}
+            className="vision-pill-glass rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
+            title={lang === "en" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English"}
+          >
+            {lang === "en" ? "TH" : "EN"}
+          </button>
+
+          <Link
+            to="/booking"
+            className="vision-pill-accent rounded-full px-4 py-2 text-xs font-bold tracking-wide"
+          >
+            {t("bookNow")}
+          </Link>
+        </div>
+
+        {/* MOBILE CONTROLS */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={toggleLanguage}
+            className="vision-pill-glass rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer"
+          >
+            {lang === "en" ? "TH" : "EN"}
+          </button>
+
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            className="w-9 h-9 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-white flex items-center justify-center transition cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
+              {isOpen ? (
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M18.278 16.864a1 1 0 0 1-1.414 1.414l-4.829-4.828-4.828 4.828a1 1 0 0 1-1.414-1.414l4.828-4.829-4.828-4.828a1 1 0 0 1 1.414-1.414l4.829 4.828 4.828-4.828a1 1 0 1 1 1.414 1.414l-4.828 4.829 4.828 4.828z"
+                />
+              ) : (
+                <path
+                  fillRule="evenodd"
+                  d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 1 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      {/* MOBILE FLOATING GLASS SHEET */}
       {isOpen && (
-        <div className="md:hidden bg-zinc-950 border-b border-zinc-800 px-4 pt-2 pb-6 space-y-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              onClick={() => setIsOpen(false)}
-              className={`block px-3 py-2.5 rounded-lg text-base font-semibold transition ${
-                location.pathname === link.path
-                  ? "bg-amber-500/10 text-amber-500 border border-amber-500/20"
-                  : "text-zinc-300 hover:bg-zinc-900"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <div className="md:hidden max-w-6xl mx-auto mt-2.5 vision-glass-strong rounded-[28px] p-4 space-y-1.5">
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.path;
+            return (
+              <Link
+                key={link.path}
+                to={link.path}
+                onClick={() => setIsOpen(false)}
+                className={`block px-4 py-3 rounded-2xl text-sm font-semibold transition ${
+                  isActive
+                    ? "bg-white/20 text-white border border-white/25"
+                    : "text-white/80 hover:bg-white/10 hover:text-white"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <div className="pt-2">
             <Link
               to="/booking"
               onClick={() => setIsOpen(false)}
-              className="block w-full text-center bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3 rounded-xl transition shadow-lg shadow-amber-500/20"
+              className="block w-full text-center vision-pill-accent font-bold py-3 rounded-full text-sm"
             >
               {t("bookNow")}
             </Link>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

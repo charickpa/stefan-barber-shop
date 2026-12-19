@@ -161,16 +161,16 @@ export default function AdminBookings() {
   const confirmedCount = bookings.filter((b) => b.status === 'confirmed').length;
   const todayCount = bookings.filter((b) => b.booking_date === todayStr && b.status !== 'cancelled').length;
 
-  // หากยังไม่ได้ใส่ PIN แสดงหน้าจอปลดล็อค
+  // หากยังไม่ได้ใส่ PIN แสดงหน้าจอปลดล็อค (visionOS Lock Window)
   if (!isAuthenticated) {
     return (
-      <div className="bg-zinc-950 text-zinc-100 min-h-screen flex items-center justify-center p-4">
-        <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-3xl max-w-md w-full shadow-2xl text-center">
-          <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center mx-auto mb-6 text-3xl">
+      <div className="text-white min-h-[82vh] flex items-center justify-center p-4">
+        <div className="vision-glass-strong p-8 sm:p-10 rounded-[34px] max-w-md w-full text-center">
+          <div className="w-16 h-16 bg-amber-400/20 border border-amber-300/40 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-inner">
             🔒
           </div>
-          <h2 className="text-2xl font-black mb-2">ระบบจัดการการจองคิว</h2>
-          <p className="text-zinc-400 text-sm mb-6">
+          <h2 className="text-2xl font-bold mb-2 text-white">ระบบจัดการการจองคิว</h2>
+          <p className="text-white/70 text-sm mb-6">
             กรุณากรอกรหัสผ่านสำหรับผู้ดูแลระบบเพื่อเข้าถึงข้อมูล
           </p>
 
@@ -183,12 +183,12 @@ export default function AdminBookings() {
                 placeholder="กรอกรหัสผ่านผู้ดูแลระบบ"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-4 pr-12 text-center text-lg tracking-wider text-zinc-100 focus:outline-none focus:border-amber-500"
+                className="w-full vision-input rounded-2xl p-4 pr-12 text-center text-lg tracking-wider"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 p-1 cursor-pointer text-sm"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/60 hover:text-white p-1 cursor-pointer text-sm"
                 title={showPassword ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"}
               >
                 {showPassword ? "🙈" : "👁️"}
@@ -196,21 +196,21 @@ export default function AdminBookings() {
             </div>
 
             {pinError && (
-              <p className="text-rose-400 text-xs font-semibold">
+              <p className="text-rose-300 text-xs font-semibold">
                 รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
               </p>
             )}
 
             <button
               type="submit"
-              className="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 cursor-pointer"
+              className="w-full vision-pill-accent font-bold py-3.5 rounded-full cursor-pointer"
             >
               เข้าสู่ระบบ
             </button>
           </form>
 
           <div className="mt-6">
-            <Link to="/" className="text-xs text-zinc-500 hover:text-zinc-300 transition">
+            <Link to="/" className="text-xs text-white/60 hover:text-white transition">
               ← กลับสู่หน้าหลักร้านตัดผม
             </Link>
           </div>
@@ -220,30 +220,30 @@ export default function AdminBookings() {
   }
 
   return (
-    <div className="bg-zinc-950 text-zinc-100 min-h-screen py-10 px-4 sm:px-8">
+    <div className="text-white min-h-screen py-10 px-4 sm:px-8">
       <div className="max-w-7xl mx-auto">
         {/* TOP HEADER */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-zinc-800">
+        <div className="vision-glass rounded-[28px] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="text-amber-500 font-bold text-xs tracking-widest uppercase">ADMIN PANEL</span>
-              <span className="bg-zinc-800 text-zinc-400 text-xs px-2.5 py-0.5 rounded-full">Stefan Master Club</span>
+            <div className="flex items-center gap-2.5">
+              <span className="text-amber-300 font-bold text-xs tracking-widest uppercase">ADMIN PANEL</span>
+              <span className="vision-glass-subtle text-white/80 text-xs px-3 py-0.5 rounded-full">Stefan Master Club</span>
             </div>
-            <h1 className="text-3xl font-black mt-1">รายการจองคิวทั้งหมด</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold mt-1.5 text-white">รายการจองคิวทั้งหมด</h1>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={fetchBookings}
               disabled={loading}
-              className="bg-zinc-900 border border-zinc-700 hover:border-amber-500 text-zinc-200 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
+              className="vision-pill-glass px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer"
             >
               <span className={loading ? 'animate-spin' : ''}>🔄</span>
               <span>{loading ? 'กำลังโหลด...' : 'รีเฟรช'}</span>
             </button>
             <button
               onClick={handleLogout}
-              className="bg-zinc-900 border border-zinc-800 hover:bg-rose-950/40 hover:border-rose-500 text-zinc-400 hover:text-rose-300 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer"
+              className="bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/35 text-rose-200 px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer"
             >
               ออกจากระบบ
             </button>
@@ -251,44 +251,44 @@ export default function AdminBookings() {
         </div>
 
         {/* SUMMARY STATS */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl">
-            <p className="text-xs text-zinc-400 uppercase font-semibold">คิวทั้งหมด</p>
-            <p className="text-3xl font-black text-zinc-100 mt-2">{totalCount}</p>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
+          <div className="vision-glass p-5 rounded-[24px]">
+            <p className="text-xs text-white/65 uppercase font-semibold">คิวทั้งหมด</p>
+            <p className="text-3xl font-bold text-white mt-2">{totalCount}</p>
           </div>
-          <div className="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl">
-            <p className="text-xs text-amber-500 uppercase font-semibold">รอยืนยัน (Pending)</p>
-            <p className="text-3xl font-black text-amber-400 mt-2">{pendingCount}</p>
+          <div className="vision-glass p-5 rounded-[24px]">
+            <p className="text-xs text-amber-300 uppercase font-semibold">รอยืนยัน (Pending)</p>
+            <p className="text-3xl font-bold text-amber-300 mt-2">{pendingCount}</p>
           </div>
-          <div className="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl">
-            <p className="text-xs text-emerald-400 uppercase font-semibold">ยืนยันแล้ว (Confirmed)</p>
-            <p className="text-3xl font-black text-emerald-400 mt-2">{confirmedCount}</p>
+          <div className="vision-glass p-5 rounded-[24px]">
+            <p className="text-xs text-emerald-300 uppercase font-semibold">ยืนยันแล้ว (Confirmed)</p>
+            <p className="text-3xl font-bold text-emerald-300 mt-2">{confirmedCount}</p>
           </div>
-          <div className="bg-zinc-900 border border-zinc-800 p-5 rounded-2xl">
-            <p className="text-xs text-cyan-400 uppercase font-semibold">คิววันนี้ (Today)</p>
-            <p className="text-3xl font-black text-cyan-300 mt-2">{todayCount}</p>
+          <div className="vision-glass p-5 rounded-[24px]">
+            <p className="text-xs text-sky-300 uppercase font-semibold">คิววันนี้ (Today)</p>
+            <p className="text-3xl font-bold text-sky-300 mt-2">{todayCount}</p>
           </div>
         </div>
 
         {/* FILTER BAR */}
-        <div className="bg-zinc-900 border border-zinc-800 p-4 sm:p-6 rounded-2xl mb-8 space-y-4">
+        <div className="vision-glass p-5 sm:p-6 rounded-[28px] mb-7 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 mb-1">ค้นหา (ชื่อ / เบอร์ / บริการ)</label>
+              <label className="block text-xs font-semibold text-white/75 mb-1.5">ค้นหา (ชื่อ / เบอร์ / บริการ)</label>
               <input
                 type="text"
                 placeholder="พิมพ์เพื่อค้นหา..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                className="w-full vision-input rounded-2xl px-3.5 py-2.5 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 mb-1">สถานะ</label>
+              <label className="block text-xs font-semibold text-white/75 mb-1.5">สถานะ</label>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                className="w-full vision-input rounded-2xl px-3.5 py-2.5 text-sm"
               >
                 <option value="all">ทั้งหมด ทุกสถานะ</option>
                 <option value="pending">รอยืนยัน (Pending)</option>
@@ -298,18 +298,18 @@ export default function AdminBookings() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-zinc-400 mb-1">เลือกวันที่</label>
+              <label className="block text-xs font-semibold text-white/75 mb-1.5">เลือกวันที่</label>
               <div className="flex gap-2">
                 <input
                   type="date"
                   value={dateFilter}
                   onChange={(e) => setDateFilter(e.target.value)}
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+                  className="w-full vision-input rounded-2xl px-3.5 py-2.5 text-sm"
                 />
                 {dateFilter && (
                   <button
                     onClick={() => setDateFilter('')}
-                    className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs px-3 rounded-lg cursor-pointer"
+                    className="vision-pill-glass text-xs px-3.5 rounded-full cursor-pointer"
                   >
                     ล้าง
                   </button>
@@ -321,11 +321,11 @@ export default function AdminBookings() {
 
         {/* BOOKINGS TABLE */}
         {noticeMessage && (
-          <div className="bg-emerald-950/40 border border-emerald-500/50 text-emerald-200 p-4 rounded-xl mb-6 flex items-center justify-between">
+          <div className="bg-emerald-500/20 backdrop-blur-2xl border border-emerald-300/45 text-emerald-100 p-4 rounded-2xl mb-6 flex items-center justify-between">
             <div>{noticeMessage}</div>
             <button
               onClick={() => setNoticeMessage(null)}
-              className="text-xs opacity-70 hover:opacity-100 font-bold px-2 py-1 cursor-pointer"
+              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/25 text-xs font-bold flex items-center justify-center cursor-pointer"
             >
               ✕
             </button>
@@ -333,15 +333,15 @@ export default function AdminBookings() {
         )}
 
         {error && (
-          <div className="bg-rose-950/40 border border-rose-500/50 text-rose-200 p-4 rounded-xl mb-6">
+          <div className="bg-rose-500/20 backdrop-blur-2xl border border-rose-300/45 text-rose-100 p-4 rounded-2xl mb-6">
             ⚠️ {error}
           </div>
         )}
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl">
+        <div className="vision-glass rounded-[28px] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-950 text-zinc-400 text-xs uppercase border-b border-zinc-800">
+              <thead className="bg-black/25 text-white/70 text-xs uppercase border-b border-white/15">
                 <tr>
                   <th className="py-4 px-4">วันที่ / เวลา</th>
                   <th className="py-4 px-4">ลูกค้า</th>
@@ -352,35 +352,35 @@ export default function AdminBookings() {
                   <th className="py-4 px-4 text-center">จัดการ</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/60">
+              <tbody className="divide-y divide-white/10">
                 {filteredBookings.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-zinc-500">
+                    <td colSpan={7} className="py-12 text-center text-white/55">
                       {loading ? 'กำลังโหลดข้อมูลการจอง...' : 'ไม่พบรายการจองตามเงื่อนไขที่เลือก'}
                     </td>
                   </tr>
                 ) : (
                   filteredBookings.map((b) => (
-                    <tr key={b.id} className="hover:bg-zinc-800/40 transition">
+                    <tr key={b.id} className="hover:bg-white/8 transition">
                       {/* วันที่และเวลา */}
                       <td className="py-4 px-4 whitespace-nowrap">
-                        <div className="font-bold text-zinc-100">{b.booking_date}</div>
-                        <div className="text-amber-500 text-xs font-semibold">{b.booking_time}</div>
+                        <div className="font-bold text-white">{b.booking_date}</div>
+                        <div className="text-amber-300 text-xs font-semibold">{b.booking_time}</div>
                       </td>
 
                       {/* ข้อมูลลูกค้า */}
                       <td className="py-4 px-4 whitespace-nowrap">
-                        <div className="font-bold text-zinc-100">{b.name}</div>
+                        <div className="font-bold text-white">{b.name}</div>
                         <a
                           href={`tel:${b.phone}`}
-                          className="text-xs text-amber-500 hover:underline flex items-center gap-1 mt-0.5"
+                          className="text-xs text-amber-300 hover:underline flex items-center gap-1 mt-0.5"
                         >
                           📞 {b.phone}
                         </a>
                         {b.email && (
                           <a
                             href={`mailto:${b.email}`}
-                            className="text-xs text-zinc-400 hover:text-amber-400 flex items-center gap-1 mt-0.5"
+                            className="text-xs text-white/65 hover:text-amber-300 flex items-center gap-1 mt-0.5"
                           >
                             ✉️ {b.email}
                           </a>
@@ -388,31 +388,31 @@ export default function AdminBookings() {
                       </td>
 
                       {/* บริการ */}
-                      <td className="py-4 px-4 whitespace-nowrap text-zinc-200 font-medium">
+                      <td className="py-4 px-4 whitespace-nowrap text-white/90 font-medium">
                         {b.service}
                       </td>
 
                       {/* ช่างตัดผม */}
-                      <td className="py-4 px-4 whitespace-nowrap text-zinc-300">
+                      <td className="py-4 px-4 whitespace-nowrap text-white/80">
                         {b.barber}
                       </td>
 
                       {/* หมายเหตุ */}
-                      <td className="py-4 px-4 text-zinc-400 text-xs max-w-xs truncate">
+                      <td className="py-4 px-4 text-white/65 text-xs max-w-xs truncate">
                         {b.notes || '-'}
                       </td>
 
                       {/* สถานะ */}
                       <td className="py-4 px-4 whitespace-nowrap">
                         <span
-                          className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold ${
+                          className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
                             b.status === 'confirmed'
-                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
+                              ? 'bg-emerald-400/20 text-emerald-200 border border-emerald-300/40'
                               : b.status === 'completed'
-                              ? 'bg-zinc-800 text-zinc-400 border border-zinc-700'
+                              ? 'bg-white/12 text-white/80 border border-white/20'
                               : b.status === 'cancelled'
-                              ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
-                              : 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                              ? 'bg-rose-400/20 text-rose-200 border border-rose-300/40'
+                              : 'bg-amber-400/20 text-amber-200 border border-amber-300/40'
                           }`}
                         >
                           {b.status === 'confirmed' && '✓ ยืนยันแล้ว'}
@@ -429,7 +429,7 @@ export default function AdminBookings() {
                             <button
                               onClick={() => handleUpdateStatus(b.id, 'confirmed')}
                               title="ยืนยันคิว"
-                              className="bg-emerald-950/60 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                              className="bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/45 text-emerald-100 text-xs font-medium px-3 py-1.5 rounded-full transition cursor-pointer"
                             >
                               ยืนยัน
                             </button>
@@ -438,7 +438,7 @@ export default function AdminBookings() {
                             <button
                               onClick={() => handleUpdateStatus(b.id, 'completed')}
                               title="บริการเสร็จสิ้น"
-                              className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                              className="vision-pill-glass text-xs font-medium px-3 py-1.5 rounded-full cursor-pointer"
                             >
                               เสร็จสิ้น
                             </button>
@@ -447,7 +447,7 @@ export default function AdminBookings() {
                             <button
                               onClick={() => handleUpdateStatus(b.id, 'cancelled')}
                               title="ยกเลิกคิว"
-                              className="bg-rose-950/40 hover:bg-rose-900/60 border border-rose-700/60 text-rose-300 text-xs px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                              className="bg-rose-500/20 hover:bg-rose-500/35 border border-rose-300/40 text-rose-200 text-xs font-medium px-3 py-1.5 rounded-full transition cursor-pointer"
                             >
                               ยกเลิก
                             </button>
@@ -455,7 +455,7 @@ export default function AdminBookings() {
                           <button
                             onClick={() => handleDeleteBooking(b.id, b.name)}
                             title="ลบข้อมูล"
-                            className="text-zinc-600 hover:text-rose-400 p-1.5 transition cursor-pointer"
+                            className="w-8 h-8 rounded-full hover:bg-rose-500/25 text-white/55 hover:text-rose-200 flex items-center justify-center transition cursor-pointer"
                           >
                             🗑️
                           </button>

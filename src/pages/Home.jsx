@@ -214,23 +214,11 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
-      {/* 1. HERO SECTION (เพิ่มภาพพื้นหลัง + Overlay มืด) */}
-      <section className="relative py-24 sm:py-32 px-4 max-w-full text-center flex flex-col items-center justify-center min-h-[85vh] overflow-hidden">
-        {/* 1. ภาพพื้นหลัง (ปรับ bg-[center_top] หรือ bg-[center_30%] เพื่อดันรูปภาพลงมา) */}
-        <div
-          className="absolute inset-0 bg-cover bg-[center_top] bg-no-repeat transition-all duration-700"
-          style={{
-            backgroundImage: `url('${import.meta.env.BASE_URL}images/hero-bg.jpg')`,
-          }}
-        />
-
-        {/* Overlay ไล่เฉดสีมืดเพื่อให้ข้อความอ่านง่าย ชัดเจน */}
-        <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/80 via-zinc-950/75 to-zinc-950" />
-
-        {/* เนื้อหา Hero (อยู่ชั้นบนสุด) */}
-        <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6 backdrop-blur-md">
+    <div className="text-white min-h-screen">
+      {/* 1. HERO SECTION (Apple visionOS Spatial Hero Window) */}
+      <section className="relative pt-10 sm:pt-16 pb-10 px-4 flex flex-col items-center justify-center">
+        <div className="max-w-5xl w-full mx-auto vision-glass rounded-[36px] px-6 py-12 sm:px-14 sm:py-16 text-center flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 vision-glass-subtle text-amber-300 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
             <span>✨</span>
             <span>
               {lang === "en"
@@ -239,40 +227,40 @@ export default function Home() {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight uppercase">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.12] text-white drop-shadow-sm">
             {lang === "en" ? (
               <>
                 Best Barber Shop in Phuket <br />
-                <span className="text-amber-500 drop-shadow-md">
+                <span className="text-amber-300">
                   Crafted For Perfection
                 </span>
               </>
             ) : (
               <>
                 ร้านตัดผมภูเก็ต ระดับพรีเมียม <br />
-                <span className="text-amber-500 drop-shadow-md">
+                <span className="text-amber-300">
                   Stefan Master Club
                 </span>
               </>
             )}
           </h1>
 
-          <p className="text-zinc-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed font-light">
+          <p className="text-white/80 text-base sm:text-lg max-w-2xl mb-9 leading-relaxed">
             {lang === "en"
               ? "Top-rated men's haircut in Phuket (Bangtao, Surin & Cherngtalay). Specializing in Skin Fades, Afro Hair, Beard Trim, and Classic Cuts with master barbers."
               : "บริการตัดผมชายในภูเก็ต ย่านบางเทา สุรินทร์ เชิงทะเล และลากูน่า เชี่ยวชาญทรง Skin Fade, ผมแอฟโร (Afro Hair), โกนหนวดผ้าร้อน และเซ็ตทรงโดยช่างมืออาชีพ"}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto">
             <a
               href="#booking"
-              className="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-8 py-4 rounded-xl transition duration-300 shadow-lg shadow-amber-500/20 text-center uppercase tracking-wider cursor-pointer"
+              className="vision-pill-accent font-bold px-8 py-4 rounded-full text-center text-sm sm:text-base tracking-wide cursor-pointer"
             >
               {lang === "en" ? "Book Appointment Now" : "จองคิวตัดผมทันที"}
             </a>
             <Link
               to="/services"
-              className="bg-zinc-900/80 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 font-semibold px-8 py-4 rounded-xl transition duration-300 text-center backdrop-blur-sm uppercase tracking-wider"
+              className="vision-pill-glass font-semibold px-8 py-4 rounded-full text-center text-sm sm:text-base tracking-wide"
             >
               {lang === "en" ? "View Services & Prices" : "ดูบริการและราคา"}
             </Link>
@@ -280,41 +268,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. STATS SECTION */}
-      <section className="border-y border-zinc-800/80 bg-zinc-900/50 py-12">
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {/* 2. STATS WIDGET DOCK (visionOS Spatial Pill Strip) */}
+      <section className="px-4 py-4">
+        <div className="max-w-5xl mx-auto vision-glass rounded-[28px] p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center md:divide-x md:divide-white/15">
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-amber-500 mb-1">
+            <div className="text-3xl sm:text-4xl font-bold text-amber-300 mb-1">
               <AnimatedCounter end={10} suffix="+" />
             </div>
-            <div className="text-zinc-400 text-xs sm:text-sm">
+            <div className="text-white/70 text-xs sm:text-sm">
               {lang === "en" ? "Years Experience" : "ปีแห่งประสบการณ์"}
             </div>
           </div>
 
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-amber-500 mb-1">
+            <div className="text-3xl sm:text-4xl font-bold text-amber-300 mb-1">
               <AnimatedCounter end={4.9} decimals={1} suffix=" ★" />
             </div>
-            <div className="text-zinc-400 text-xs sm:text-sm">
+            <div className="text-white/70 text-xs sm:text-sm">
               {lang === "en" ? "Google Rating" : "คะแนนรีวิว Google"}
             </div>
           </div>
 
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-amber-500 mb-1">
+            <div className="text-3xl sm:text-4xl font-bold text-amber-300 mb-1">
               <AnimatedCounter end={100} suffix="%" />
             </div>
-            <div className="text-zinc-400 text-xs sm:text-sm">
+            <div className="text-white/70 text-xs sm:text-sm">
               {lang === "en" ? "Satisfaction Rate" : "ความพึงพอใจลูกค้า"}
             </div>
           </div>
 
           <div>
-            <div className="text-3xl sm:text-4xl font-extrabold text-amber-500 mb-1">
+            <div className="text-3xl sm:text-4xl font-bold text-amber-300 mb-1">
               <AnimatedCounter end={3} />
             </div>
-            <div className="text-zinc-400 text-xs sm:text-sm">
+            <div className="text-white/70 text-xs sm:text-sm">
               {lang === "en" ? "Locations in Phuket" : "สาขาในภูเก็ต"}
             </div>
           </div>
@@ -322,12 +310,12 @@ export default function Home() {
       </section>
 
       {/* 3. HIGHLIGHT SERVICES */}
-      <section className="py-20 px-4 max-w-7xl mx-auto">
+      <section className="py-16 sm:py-20 px-4 max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-3">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-white drop-shadow-sm">
             {lang === "en" ? "Featured Services" : "บริการยอดนิยม"}
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base">
+          <p className="text-white/75 text-sm sm:text-base">
             {lang === "en"
               ? "Tailored haircut & grooming services for gentlemen"
               : "เลือกสรรบริการตัดผมและดูแลลุคที่เหมาะกับคุณ"}
@@ -335,84 +323,116 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl hover:border-amber-500/50 transition duration-300">
-            <div className="text-amber-500 text-3xl mb-4">✂️</div>
-            <h3 className="text-xl font-bold mb-2">
-              {lang === "en" ? "Haircut & Skin Fade" : "ตัดผม & สกินเฟด"}
-            </h3>
-            <p className="text-zinc-400 text-sm mb-4 leading-relaxed">
-              {lang === "en"
-                ? "Precision haircutting, sharp skin fades, and personalized styling."
-                : "ตัดแต่งทรงผม สกินเฟดไล่ระดับอย่างประณีต เหมาะกับทุกสภาพผม"}
-            </p>
-            <span className="text-amber-500 font-bold text-sm">
-              ฿700
-            </span>
+          <div className="vision-glass vision-card-hover p-7 sm:p-8 rounded-[28px] flex flex-col justify-between">
+            <div>
+              <div className="w-12 h-12 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-2xl mb-5">
+                ✂️
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-white">
+                {lang === "en" ? "Haircut & Skin Fade" : "ตัดผม & สกินเฟด"}
+              </h3>
+              <p className="text-white/75 text-sm mb-6 leading-relaxed">
+                {lang === "en"
+                  ? "Precision haircutting, sharp skin fades, and personalized styling."
+                  : "ตัดแต่งทรงผม สกินเฟดไล่ระดับอย่างประณีต เหมาะกับทุกสภาพผม"}
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-4 border-t border-white/15">
+              <span className="vision-glass-subtle text-amber-300 font-bold text-sm px-3.5 py-1 rounded-full">
+                ฿700
+              </span>
+              <a href="#booking" className="text-xs font-semibold text-white/80 hover:text-amber-300 transition">
+                {lang === "en" ? "Book →" : "จองเลย →"}
+              </a>
+            </div>
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl hover:border-amber-500/50 transition duration-300">
-            <div className="text-amber-500 text-3xl mb-4">🪒</div>
-            <h3 className="text-xl font-bold mb-2">
-              {lang === "en"
-                ? "Beard Trim & Hot Towel"
-                : "โกนและจัดแต่งเครา + ผ้าหน้าร้อน"}
-            </h3>
-            <p className="text-zinc-400 text-sm mb-4 leading-relaxed">
-              {lang === "en"
-                ? "Full beard shaping, straight razor outline, and relaxing hot towel treatment."
-                : "โกนและเล็มเคราเนี๊ยบๆ พร้อมบริการประคบผ้าหน้าร้อนผ่อนคลาย"}
-            </p>
-            <span className="text-amber-500 font-bold text-sm">
-              ฿500
-            </span>
+          <div className="vision-glass vision-card-hover p-7 sm:p-8 rounded-[28px] flex flex-col justify-between">
+            <div>
+              <div className="w-12 h-12 rounded-full bg-sky-400/20 border border-sky-300/40 flex items-center justify-center text-2xl mb-5">
+                🪒
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-white">
+                {lang === "en"
+                  ? "Beard Trim & Hot Towel"
+                  : "โกนและจัดแต่งเครา + ผ้าหน้าร้อน"}
+              </h3>
+              <p className="text-white/75 text-sm mb-6 leading-relaxed">
+                {lang === "en"
+                  ? "Full beard shaping, straight razor outline, and relaxing hot towel treatment."
+                  : "โกนและเล็มเคราเนี๊ยบๆ พร้อมบริการประคบผ้าหน้าร้อนผ่อนคลาย"}
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-4 border-t border-white/15">
+              <span className="vision-glass-subtle text-amber-300 font-bold text-sm px-3.5 py-1 rounded-full">
+                ฿500
+              </span>
+              <a href="#booking" className="text-xs font-semibold text-white/80 hover:text-amber-300 transition">
+                {lang === "en" ? "Book →" : "จองเลย →"}
+              </a>
+            </div>
           </div>
 
-          <div className="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl hover:border-amber-500/50 transition duration-300">
-            <div className="text-amber-500 text-3xl mb-4">👑</div>
-            <h3 className="text-xl font-bold mb-2">
-              {lang === "en"
-                ? "Afro Hair Specialist"
-                : "ผู้เชี่ยวชาญผมแอฟโร (Afro Hair)"}
-            </h3>
-            <p className="text-zinc-400 text-sm mb-4 leading-relaxed">
-              {lang === "en"
-                ? "Expert care for thick Afro hair, sharp lineups, and crisp fades."
-                : "เชี่ยวชาญการตัดผมแอฟโรโดยเฉพาะ ตัดขอบคมชัด ไล่ทรงสวยสมบูรณ์แบบ"}
-            </p>
-            <span className="text-amber-500 font-bold text-sm">
-              ฿800
-            </span>
+          <div className="vision-glass vision-card-hover p-7 sm:p-8 rounded-[28px] flex flex-col justify-between">
+            <div>
+              <div className="w-12 h-12 rounded-full bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-2xl mb-5">
+                👑
+              </div>
+              <h3 className="text-xl font-bold mb-2 text-white">
+                {lang === "en"
+                  ? "Afro Hair Specialist"
+                  : "ผู้เชี่ยวชาญผมแอฟโร (Afro Hair)"}
+              </h3>
+              <p className="text-white/75 text-sm mb-6 leading-relaxed">
+                {lang === "en"
+                  ? "Expert care for thick Afro hair, sharp lineups, and crisp fades."
+                  : "เชี่ยวชาญการตัดผมแอฟโรโดยเฉพาะ ตัดขอบคมชัด ไล่ทรงสวยสมบูรณ์แบบ"}
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-4 border-t border-white/15">
+              <span className="vision-glass-subtle text-amber-300 font-bold text-sm px-3.5 py-1 rounded-full">
+                ฿800
+              </span>
+              <a href="#booking" className="text-xs font-semibold text-white/80 hover:text-amber-300 transition">
+                {lang === "en" ? "Book →" : "จองเลย →"}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 4. GOOGLE REVIEWS SECTION */}
-      <section className="py-20 bg-zinc-950 border-t border-zinc-800/80 overflow-hidden">
+      <section className="py-16 sm:py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 text-center mb-10">
-          <div className="inline-flex items-center gap-2 bg-zinc-900 border border-amber-500/30 px-4 py-2 rounded-full mb-4 shadow-lg">
-            <span className="text-amber-500 text-lg">★★★★★</span>
-            <span className="text-zinc-200 font-bold text-sm">
+          <div className="inline-flex items-center gap-2 vision-glass-strong px-5 py-2 rounded-full mb-5">
+            <span className="text-amber-300 text-base">★★★★★</span>
+            <span className="text-white font-semibold text-sm">
               4.9 / 5.0 on Google Maps
             </span>
-            <span className="text-zinc-500 text-xs">| 12 Real Reviews</span>
+            <span className="text-white/60 text-xs">| 12 Real Reviews</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-3">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-white drop-shadow-sm">
             {lang === "en"
               ? "What Our Clients Say"
               : "เสียงตอบรับจากลูกค้าจริง"}
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="text-white/75 text-sm sm:text-base max-w-2xl mx-auto">
             {lang === "en"
               ? "Hover or touch to pause and click any review to view on Google Maps."
               : "นำเมาส์วางหรือแตะเพื่อหยุดอ่าน และกดที่รีวิวเพื่อดูบน Google Maps ได้เลย"}
           </p>
         </div>
 
-        {/* MARQUEE CONTAINER */}
-        <div className="relative w-full overflow-hidden py-4 marquee-container">
-          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointer-events-none" />
-
+        {/* MARQUEE CONTAINER WITH SEAMLESS EDGE MASK */}
+        <div
+          className="relative w-full overflow-hidden py-4 marquee-container"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            maskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          }}
+        >
           {/* MARQUEE TRACK */}
           <div className="flex w-max animate-marquee">
             {[...googleReviews, ...googleReviews].map((rev, i) => (
@@ -421,31 +441,31 @@ export default function Home() {
                 href="https://www.google.com/search?q=stefan+barber+shop+phuket"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-[300px] sm:w-[360px] bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/60 transition duration-300 p-6 rounded-2xl flex flex-col justify-between shadow-xl mx-3 shrink-0 cursor-pointer hover:scale-[1.02] block group/card"
+                className="w-[300px] sm:w-[360px] vision-glass vision-card-hover p-6 rounded-[28px] flex flex-col justify-between mx-3 shrink-0 cursor-pointer block group/card"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="text-amber-400 text-sm tracking-widest">
+                    <div className="text-amber-300 text-sm tracking-widest">
                       {"★".repeat(rev.rating)}
                     </div>
-                    <span className="text-[10px] font-bold text-zinc-400 bg-zinc-800 group-hover/card:bg-amber-500 group-hover/card:text-zinc-950 transition px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-semibold text-white/80 bg-white/12 group-hover/card:bg-amber-400 group-hover/card:text-zinc-950 transition px-2.5 py-1 rounded-full">
                       Google Maps ↗
                     </span>
                   </div>
 
-                  <p className="text-zinc-300 text-sm leading-relaxed mb-6 font-light italic line-clamp-4">
+                  <p className="text-white/85 text-sm leading-relaxed mb-6 font-light italic line-clamp-4">
                     "{lang === "en" ? rev.text_en : rev.text_th}"
                   </p>
                 </div>
 
-                <div className="border-t border-zinc-800/80 pt-4 flex items-center justify-between">
+                <div className="border-t border-white/15 pt-4 flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-zinc-100 text-sm group-hover/card:text-amber-400 transition">
+                    <h4 className="font-bold text-white text-sm group-hover/card:text-amber-300 transition">
                       {rev.name}
                     </h4>
-                    <p className="text-zinc-500 text-xs">{rev.badge}</p>
+                    <p className="text-white/60 text-xs">{rev.badge}</p>
                   </div>
-                  <span className="text-zinc-600 text-xs">{rev.date}</span>
+                  <span className="text-white/50 text-xs">{rev.date}</span>
                 </div>
               </a>
             ))}
@@ -458,7 +478,7 @@ export default function Home() {
             href="https://www.google.com/search?q=stefan+barber+shop+phuket"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-amber-500 px-6 py-3 rounded-xl text-sm font-semibold transition shadow-md"
+            className="inline-flex items-center gap-2 vision-pill-glass px-6 py-3 rounded-full text-sm font-semibold"
           >
             <span>📍</span>
             <span>
@@ -474,18 +494,21 @@ export default function Home() {
       <BookingSection />
 
       {/* 6. ABOUT & LOCAL SERVICE AREAS (LOCAL SEO SECTION) */}
-      <section className="py-20 px-4 max-w-6xl mx-auto border-t border-zinc-800/80">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <section className="py-16 sm:py-20 px-4 max-w-6xl mx-auto">
+        <div className="vision-glass rounded-[36px] p-7 sm:p-11 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div>
-            <span className="inline-block bg-amber-500/10 text-amber-400 border border-amber-500/30 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-4">
-              {lang === "en" ? "Why Choose Us in Phuket" : "ทำไมต้องตัดผมที่ Stefan Master Club ภูเก็ต"}
+            <span className="inline-flex items-center gap-1.5 vision-glass-subtle text-amber-300 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-4">
+              <span>✦</span>
+              <span>
+                {lang === "en" ? "Why Choose Us in Phuket" : "ทำไมต้องตัดผมที่ Stefan Master Club ภูเก็ต"}
+              </span>
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 leading-snug">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 leading-snug text-white">
               {lang === "en"
                 ? "Trusted Barber Shop in Bangtao, Surin & Cherngtalay"
                 : "ร้านตัดผมชายในภูเก็ตที่ลูกค้าไว้วางใจกว่า 10 ปี"}
             </h2>
-            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+            <p className="text-white/75 text-sm sm:text-base leading-relaxed mb-6">
               {lang === "en"
                 ? "Whether you live in Phuket or are visiting Bangtao, Surin, or Laguna, Stefan Master Club delivers sharp Skin Fades, Afro hair styling, scissor cuts, and hot towel beard grooming in a clean, welcoming shop on Srisoontorn Road."
                 : "ไม่ว่าคุณจะมองหาร้านตัดผมภูเก็ตสำหรับตัดทรงสกินเฟด (Skin Fade) ตัดผมสไตล์คลาสสิก ผมแอฟโร โกนหนวดผ้าร้อน หรือทำสีผม ทีมช่างของ Stefan Master Club พร้อมดูแลด้วยอุปกรณ์สะอาดผ่านการฆ่าเชื้อและผลิตภัณฑ์เกรดพรีเมียม เดินทางง่ายใจกลางย่านบางเทา-เชิงทะเล"}
@@ -494,7 +517,7 @@ export default function Home() {
               {serviceAreas.map((area, idx) => (
                 <span
                   key={idx}
-                  className="bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium px-3 py-1.5 rounded-lg"
+                  className="vision-glass-subtle text-white/90 text-xs font-medium px-3.5 py-1.5 rounded-full"
                 >
                   📍 {lang === "en" ? area.en : `${area.th} (${area.en})`}
                 </span>
@@ -503,34 +526,38 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-              <div className="text-amber-500 text-2xl mb-3">💈</div>
-              <h3 className="font-bold text-zinc-100 mb-2">{t("proBarbers")}</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed">
+            <div className="vision-glass-subtle rounded-[24px] p-6">
+              <div className="w-10 h-10 rounded-full bg-amber-400/20 border border-amber-300/35 flex items-center justify-center text-xl mb-3">
+                💈
+              </div>
+              <h3 className="font-bold text-white mb-2">{t("proBarbers")}</h3>
+              <p className="text-white/70 text-sm leading-relaxed">
                 {t("proBarbersDesc")}
               </p>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-              <div className="text-amber-500 text-2xl mb-3">🧴</div>
-              <h3 className="font-bold text-zinc-100 mb-2">{t("qualityProducts")}</h3>
-              <p className="text-zinc-400 text-sm leading-relaxed">
+            <div className="vision-glass-subtle rounded-[24px] p-6">
+              <div className="w-10 h-10 rounded-full bg-sky-400/20 border border-sky-300/35 flex items-center justify-center text-xl mb-3">
+                🧴
+              </div>
+              <h3 className="font-bold text-white mb-2">{t("qualityProducts")}</h3>
+              <p className="text-white/70 text-sm leading-relaxed">
                 {t("qualityProductsDesc")}
               </p>
             </div>
-            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:col-span-2">
+            <div className="vision-glass-subtle rounded-[24px] p-6 sm:col-span-2">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                  <h3 className="font-bold text-amber-400 text-sm uppercase tracking-wider mb-1">
+                  <h3 className="font-bold text-amber-300 text-xs uppercase tracking-widest mb-1.5">
                     📍 {lang === "en" ? "Shop Address & Hours" : "ที่ตั้งร้านและเวลาเปิดทำการ"}
                   </h3>
-                  <p className="text-zinc-300 text-sm">{t("address")}</p>
-                  <p className="text-zinc-400 text-xs mt-1">
+                  <p className="text-white/90 text-sm">{t("address")}</p>
+                  <p className="text-white/65 text-xs mt-1">
                     {t("satThuHours")} · {t("friHours")}
                   </p>
                 </div>
                 <Link
                   to="/contact"
-                  className="shrink-0 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-400 font-semibold px-4 py-2.5 rounded-xl text-xs text-center transition"
+                  className="shrink-0 vision-pill-glass font-semibold px-4 py-2.5 rounded-full text-xs text-center"
                 >
                   {lang === "en" ? "View Map →" : "ดูแผนที่ร้าน →"}
                 </Link>
@@ -541,30 +568,30 @@ export default function Home() {
       </section>
 
       {/* 7. FAQ SECTION (MATCHES FAQPAGE SCHEMA FOR GOOGLE RICH RESULTS) */}
-      <section className="py-20 px-4 max-w-4xl mx-auto border-t border-zinc-800/80">
+      <section className="py-16 sm:py-20 px-4 max-w-4xl mx-auto">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-3">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-white drop-shadow-sm">
             {t("faqTitle")}
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base">
+          <p className="text-white/75 text-sm sm:text-base">
             {t("faqSub")}
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3.5">
           {faqItems.map((item, idx) => (
             <details
               key={idx}
               open={idx === 0}
-              className="group bg-zinc-900 border border-zinc-800 rounded-2xl p-5 open:border-amber-500/40 transition"
+              className="group vision-glass rounded-[24px] p-5 sm:p-6 open:bg-white/14 transition"
             >
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-zinc-100 text-base">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-white text-base">
                 <span>{lang === "en" ? item.q_en : item.q_th}</span>
-                <span className="text-amber-500 text-xl font-normal transition-transform duration-200 group-open:rotate-45 shrink-0">
+                <span className="w-7 h-7 rounded-full bg-white/12 border border-white/20 flex items-center justify-center text-amber-300 text-lg font-normal transition-transform duration-200 group-open:rotate-45 shrink-0">
                   +
                 </span>
               </summary>
-              <p className="text-zinc-400 text-sm leading-relaxed mt-3 pt-3 border-t border-zinc-800/80">
+              <p className="text-white/80 text-sm leading-relaxed mt-3.5 pt-3.5 border-t border-white/15">
                 {lang === "en" ? item.a_en : item.a_th}
               </p>
             </details>
@@ -573,22 +600,22 @@ export default function Home() {
       </section>
 
       {/* 8. CALL TO ACTION (CTA) SECTION */}
-      <section className="py-20 px-4 max-w-5xl mx-auto text-center border-t border-zinc-800/80">
-        <div className="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-800 p-10 sm:p-16 rounded-3xl shadow-2xl relative overflow-hidden">
+      <section className="py-14 sm:py-20 px-4 max-w-5xl mx-auto text-center">
+        <div className="vision-glass-strong p-10 sm:p-16 rounded-[36px] relative overflow-hidden">
           <div className="relative z-10">
-            <h2 className="text-3xl sm:text-5xl font-extrabold mb-4">
+            <h2 className="text-3xl sm:text-5xl font-bold mb-4 text-white">
               {lang === "en"
                 ? "Ready For Your Fresh Cut?"
                 : "พร้อมเปลี่ยนลุคใหม่ให้มั่นใจยิ่งขึ้น?"}
             </h2>
-            <p className="text-zinc-400 text-base sm:text-lg mb-8 max-w-xl mx-auto">
+            <p className="text-white/75 text-base sm:text-lg mb-8 max-w-xl mx-auto">
               {lang === "en"
                 ? "Book your slot today and experience the best barbering in Bangtao & Surin."
                 : "จองคิวออนไลน์ล่วงหน้าได้ง่ายๆ ไม่ต้องรอนาน ร้านสะอาด บรรยากาศเป็นกันเอง"}
             </p>
             <a
               href="#booking"
-              className="inline-block bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-10 py-4 rounded-xl transition duration-300 shadow-xl shadow-amber-500/20 text-lg cursor-pointer"
+              className="inline-block vision-pill-accent font-bold px-10 py-4 rounded-full text-base sm:text-lg cursor-pointer"
             >
               {lang === "en" ? "Book Appointment" : "จองคิวตัดผมตอนนี้"}
             </a>

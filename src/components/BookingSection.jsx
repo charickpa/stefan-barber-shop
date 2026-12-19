@@ -191,16 +191,17 @@ export default function BookingSection({ isStandalonePage = false }) {
   };
 
   return (
-    <section id="booking" className={`w-full ${isStandalonePage ? 'py-16' : 'py-20 border-t border-zinc-800/80'} px-4`}>
+    <section id="booking" className={`w-full ${isStandalonePage ? 'py-12 sm:py-16' : 'py-14 sm:py-20'} px-4`}>
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
-          <span className="text-amber-500 font-bold text-xs sm:text-sm tracking-widest uppercase">
-            {lang === 'en' ? 'ONLINE BOOKING' : 'ระบบจองคิวออนไลน์'}
+          <span className="inline-flex items-center gap-1.5 vision-glass-subtle rounded-full px-4 py-1.5 text-amber-300 font-semibold text-xs tracking-widest uppercase">
+            <span>✦</span>
+            <span>{lang === 'en' ? 'ONLINE BOOKING' : 'ระบบจองคิวออนไลน์'}</span>
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black mt-2 mb-4 tracking-tight">
+          <h2 className="text-3xl sm:text-5xl font-bold mt-4 mb-3 tracking-tight text-white drop-shadow-sm">
             {lang === 'en' ? 'Book Your Appointment' : 'จองคิวตัดผมออนไลน์'}
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base max-w-lg mx-auto">
+          <p className="text-white/75 text-sm sm:text-base max-w-lg mx-auto">
             {lang === 'en' 
               ? 'Select your preferred date, time, and service. Instant confirmation sent to your email.' 
               : 'เลือกวัน เวลา และบริการที่ต้องการได้ง่ายๆ พร้อมระบบส่งอีเมลยืนยันอัตโนมัติ'}
@@ -210,28 +211,28 @@ export default function BookingSection({ isStandalonePage = false }) {
         {/* แจ้งเตือนสถานะ */}
         {statusMessage && (
           <div
-            className={`mb-8 p-6 rounded-2xl border transition-all ${
+            className={`mb-8 p-6 rounded-[26px] backdrop-blur-2xl border transition-all shadow-xl ${
               statusMessage.type === 'success'
-                ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200'
+                ? 'bg-emerald-500/20 border-emerald-300/45 text-emerald-100'
                 : statusMessage.type === 'warning'
-                ? 'bg-amber-950/40 border-amber-500/50 text-amber-200'
-                : 'bg-rose-950/40 border-rose-500/50 text-rose-200'
+                ? 'bg-amber-500/20 border-amber-300/45 text-amber-100'
+                : 'bg-rose-500/20 border-rose-300/45 text-rose-100'
             }`}
           >
             <div className="flex items-start gap-4">
-              <div className="text-2xl mt-0.5">
+              <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-lg shrink-0">
                 {statusMessage.type === 'success' && '✓'}
                 {statusMessage.type === 'warning' && '⚠'}
                 {statusMessage.type === 'error' && '✕'}
               </div>
               <div className="grow">
-                <h3 className="font-bold text-lg">{statusMessage.title}</h3>
-                <p className="text-sm mt-1 opacity-90">{statusMessage.text}</p>
+                <h3 className="font-bold text-lg text-white">{statusMessage.title}</h3>
+                <p className="text-sm mt-1 text-white/90">{statusMessage.text}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setStatusMessage(null)}
-                className="text-sm font-semibold opacity-70 hover:opacity-100 px-2 py-1 cursor-pointer"
+                className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/25 text-xs font-semibold flex items-center justify-center cursor-pointer transition"
               >
                 ✕
               </button>
@@ -239,11 +240,11 @@ export default function BookingSection({ isStandalonePage = false }) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="bg-zinc-900 border border-zinc-800 p-6 sm:p-8 rounded-2xl space-y-6 shadow-2xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <form onSubmit={handleSubmit} className="vision-glass p-6 sm:p-9 rounded-[32px] space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-zinc-300">
-                {lang === 'en' ? 'Customer Name' : 'ชื่อผู้จอง'} <span className="text-amber-500">*</span>
+              <label className="block text-sm font-medium mb-2 text-white/85">
+                {lang === 'en' ? 'Customer Name' : 'ชื่อผู้จอง'} <span className="text-amber-300">*</span>
               </label>
               <input
                 type="text"
@@ -251,12 +252,12 @@ export default function BookingSection({ isStandalonePage = false }) {
                 value={formData.name}
                 placeholder={lang === 'en' ? 'Your name' : 'กรอกชื่อของคุณ'}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100"
+                className="w-full vision-input rounded-2xl px-4 py-3 text-sm"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2 text-zinc-300">
-                {lang === 'en' ? 'Phone Number' : 'เบอร์โทรศัพท์'} <span className="text-amber-500">*</span>
+              <label className="block text-sm font-medium mb-2 text-white/85">
+                {lang === 'en' ? 'Phone Number' : 'เบอร์โทรศัพท์'} <span className="text-amber-300">*</span>
               </label>
               <input
                 type="tel"
@@ -264,14 +265,14 @@ export default function BookingSection({ isStandalonePage = false }) {
                 value={formData.phone}
                 placeholder={lang === 'en' ? 'Phone number' : '08X-XXX-XXXX'}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100"
+                className="w-full vision-input rounded-2xl px-4 py-3 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold mb-2 text-zinc-300">
-              {lang === 'en' ? 'Email Address' : 'อีเมลสำหรับรับการยืนยัน'} <span className="text-amber-500">*</span>
+            <label className="block text-sm font-medium mb-2 text-white/85">
+              {lang === 'en' ? 'Email Address' : 'อีเมลสำหรับรับการยืนยัน'} <span className="text-amber-300">*</span>
             </label>
             <input
               type="email"
@@ -279,24 +280,24 @@ export default function BookingSection({ isStandalonePage = false }) {
               value={formData.email}
               placeholder={lang === 'en' ? 'your.email@example.com' : 'อีเมลของคุณ (เช่น name@gmail.com)'}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100"
+              className="w-full vision-input rounded-2xl px-4 py-3 text-sm"
             />
-            <p className="text-xs text-zinc-500 mt-1">
+            <p className="text-xs text-white/55 mt-1.5">
               {lang === 'en' 
                 ? 'We will send appointment confirmation and updates to this email.' 
                 : 'ระบบจะส่งรายละเอียดคิวและแจ้งเตือนเมื่อแอดมินยืนยันไปยังอีเมลนี้'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-zinc-300">
-                {lang === 'en' ? 'Select Service' : 'เลือกบริการ'} <span className="text-amber-500">*</span>
+              <label className="block text-sm font-medium mb-2 text-white/85">
+                {lang === 'en' ? 'Select Service' : 'เลือกบริการ'} <span className="text-amber-300">*</span>
               </label>
               <select
                 value={formData.service}
                 onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100"
+                className="w-full vision-input rounded-2xl px-4 py-3 text-sm"
               >
                 <option value="Haircut + Wash (฿900)">Haircut + Wash (฿900)</option>
                 <option value="Haircut (฿700)">Haircut (฿700)</option>
@@ -311,13 +312,13 @@ export default function BookingSection({ isStandalonePage = false }) {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2 text-zinc-300">
-                {lang === 'en' ? 'Select Barber' : 'เลือกช่างตัดผม'} <span className="text-amber-500">*</span>
+              <label className="block text-sm font-medium mb-2 text-white/85">
+                {lang === 'en' ? 'Select Barber' : 'เลือกช่างตัดผม'} <span className="text-amber-300">*</span>
               </label>
               <select
                 value={formData.barber}
                 onChange={(e) => setFormData({ ...formData, barber: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100"
+                className="w-full vision-input rounded-2xl px-4 py-3 text-sm"
               >
                 <option value="ช่างท่านใดก็ได้">{lang === 'en' ? 'Any Barber' : 'ช่างท่านใดก็ได้'}</option>
                 <option value="Stefan (Master Barber)">Stefan (Master Barber)</option>
@@ -327,10 +328,10 @@ export default function BookingSection({ isStandalonePage = false }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label className="block text-sm font-semibold mb-2 text-zinc-300">
-                {lang === 'en' ? 'Date' : 'วันที่ต้องการรับบริการ'} <span className="text-amber-500">*</span>
+              <label className="block text-sm font-medium mb-2 text-white/85">
+                {lang === 'en' ? 'Date' : 'วันที่ต้องการรับบริการ'} <span className="text-amber-300">*</span>
               </label>
               <DatePicker
                 value={formData.date}
@@ -340,10 +341,10 @@ export default function BookingSection({ isStandalonePage = false }) {
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2 text-zinc-300 flex items-center justify-between">
-                <span>{lang === 'en' ? 'Time' : 'เวลา'} <span className="text-amber-500">*</span></span>
+              <label className="block text-sm font-medium mb-2 text-white/85 flex items-center justify-between">
+                <span>{lang === 'en' ? 'Time' : 'เวลา'} <span className="text-amber-300">*</span></span>
                 {checkingSlots && (
-                  <span className="text-xs text-amber-500 animate-pulse font-normal">
+                  <span className="text-xs text-amber-300 animate-pulse font-normal">
                     {lang === 'en' ? 'Checking availability...' : 'กำลังตรวจสอบคิว...'}
                   </span>
                 )}
@@ -351,7 +352,7 @@ export default function BookingSection({ isStandalonePage = false }) {
               <select
                 value={formData.time}
                 onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100"
+                className="w-full vision-input rounded-2xl px-4 py-3 text-sm"
               >
                 {AVAILABLE_TIMES.map((timeSlot) => {
                   const isBooked = bookedTimesForDate.includes(timeSlot);
@@ -360,7 +361,7 @@ export default function BookingSection({ isStandalonePage = false }) {
                       key={timeSlot} 
                       value={timeSlot} 
                       disabled={isBooked}
-                      className={isBooked ? 'text-zinc-600 bg-zinc-900' : 'text-zinc-100'}
+                      className={isBooked ? 'text-zinc-500 bg-zinc-900' : 'text-zinc-100'}
                     >
                       {timeSlot} {isBooked ? (lang === 'en' ? '(Booked - Full)' : '(คิวเต็มแล้ว)') : ''}
                     </option>
@@ -371,7 +372,7 @@ export default function BookingSection({ isStandalonePage = false }) {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold mb-2 text-zinc-300">
+            <label className="block text-sm font-medium mb-2 text-white/85">
               {lang === 'en' ? 'Additional Notes (Optional)' : 'หมายเหตุเพิ่มเติม (ถ้ามี)'}
             </label>
             <textarea
@@ -379,16 +380,16 @@ export default function BookingSection({ isStandalonePage = false }) {
               value={formData.notes}
               placeholder={lang === 'en' ? 'Special requests, hair preferences...' : 'ระบุสไตล์ที่ต้องการ หรือข้อความเพิ่มเติมถึงช่าง...'}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 text-zinc-100 resize-none"
+              className="w-full vision-input rounded-2xl px-4 py-3 text-sm resize-none"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading || (formData.date && bookedTimesForDate.includes(formData.time))}
-            className={`w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-4 rounded-xl transition text-base shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 cursor-pointer ${
+            className={`w-full vision-pill-accent font-bold py-4 rounded-full text-base flex items-center justify-center gap-2 cursor-pointer ${
               loading || (formData.date && bookedTimesForDate.includes(formData.time)) 
-                ? 'opacity-60 cursor-not-allowed' 
+                ? 'opacity-50 cursor-not-allowed' 
                 : ''
             }`}
           >

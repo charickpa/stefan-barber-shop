@@ -1,5 +1,6 @@
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
+import SpatialBackdrop from './components/SpatialBackdrop';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -14,9 +15,10 @@ function App() {
   return (
     <LanguageProvider>
       <Router>
-        <div className="bg-zinc-950 min-h-screen flex flex-col justify-between">
+        <div className="relative min-h-screen flex flex-col justify-between text-white">
+          <SpatialBackdrop />
           <Navbar />
-          
+
           <main className="grow">
             <Routes>
               <Route path="/" element={<Home />} />

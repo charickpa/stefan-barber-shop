@@ -129,32 +129,32 @@ export default function DatePicker({ value, onChange, minDate, lang = 'th' }) {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full bg-zinc-950 border ${
-          isOpen ? 'border-amber-500' : 'border-zinc-800'
-        } hover:border-zinc-700 rounded-lg p-3 text-sm text-left flex items-center justify-between transition focus:outline-none cursor-pointer`}
+        className={`w-full vision-input ${
+          isOpen ? 'border-white/50 ring-2 ring-white/15' : ''
+        } rounded-2xl px-4 py-3 text-sm text-left flex items-center justify-between transition cursor-pointer`}
       >
-        <span className={value ? 'text-zinc-100 font-semibold' : 'text-zinc-500'}>
+        <span className={value ? 'text-white font-semibold' : 'text-white/45'}>
           {value ? formatDisplayDate(value) : (lang === 'en' ? 'Select Date...' : 'เลือกวันที่รับบริการ...')}
         </span>
-        <span className="text-amber-500 text-base">📅</span>
+        <span className="text-amber-300 text-base">📅</span>
       </button>
 
-      {/* Popover Calendar */}
+      {/* Popover Calendar (visionOS Frosted Sheet) */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 z-50 w-full sm:w-80 bg-zinc-900 border border-zinc-700/80 rounded-2xl p-4 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute top-full left-0 mt-2.5 z-50 w-full sm:w-80 vision-glass-strong rounded-[26px] p-4">
           {/* Shortcuts */}
-          <div className="flex items-center gap-2 mb-3 pb-3 border-b border-zinc-800">
+          <div className="flex items-center gap-2 mb-3.5 pb-3.5 border-b border-white/15">
             <button
               type="button"
               onClick={selectToday}
-              className="flex-1 bg-zinc-950 hover:bg-zinc-800 text-zinc-300 text-xs py-1.5 rounded-lg border border-zinc-800 hover:border-amber-500/50 transition cursor-pointer"
+              className="flex-1 vision-pill-glass text-xs font-medium py-1.5 rounded-full cursor-pointer"
             >
               {lang === 'en' ? 'Today' : 'วันนี้'}
             </button>
             <button
               type="button"
               onClick={selectTomorrow}
-              className="flex-1 bg-zinc-950 hover:bg-zinc-800 text-zinc-300 text-xs py-1.5 rounded-lg border border-zinc-800 hover:border-amber-500/50 transition cursor-pointer"
+              className="flex-1 vision-pill-glass text-xs font-medium py-1.5 rounded-full cursor-pointer"
             >
               {lang === 'en' ? 'Tomorrow' : 'พรุ่งนี้'}
             </button>
@@ -165,11 +165,11 @@ export default function DatePicker({ value, onChange, minDate, lang = 'th' }) {
             <button
               type="button"
               onClick={prevMonth}
-              className="w-8 h-8 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-amber-400 transition cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/22 border border-white/15 flex items-center justify-center text-white transition cursor-pointer"
             >
               ‹
             </button>
-            <div className="text-sm font-bold text-zinc-100">
+            <div className="text-sm font-bold text-white tracking-wide">
               {lang === 'en'
                 ? `${MONTH_NAMES_EN[currentMonth]} ${currentYear}`
                 : `${MONTH_NAMES_TH[currentMonth]} ${currentYear + 543}`}
@@ -177,7 +177,7 @@ export default function DatePicker({ value, onChange, minDate, lang = 'th' }) {
             <button
               type="button"
               onClick={nextMonth}
-              className="w-8 h-8 rounded-lg bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-300 hover:text-amber-400 transition cursor-pointer"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/22 border border-white/15 flex items-center justify-center text-white transition cursor-pointer"
             >
               ›
             </button>
@@ -189,7 +189,7 @@ export default function DatePicker({ value, onChange, minDate, lang = 'th' }) {
               <span
                 key={idx}
                 className={`text-xs font-semibold ${
-                  idx === 0 ? 'text-rose-400' : 'text-zinc-500'
+                  idx === 0 ? 'text-rose-300' : 'text-white/50'
                 }`}
               >
                 {w}
@@ -221,14 +221,14 @@ export default function DatePicker({ value, onChange, minDate, lang = 'th' }) {
                   type="button"
                   disabled={isPast}
                   onClick={() => handleSelectDay(day)}
-                  className={`h-8 w-8 rounded-lg text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
+                  className={`h-8 w-8 rounded-full text-xs font-semibold flex items-center justify-center transition cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-500 text-zinc-950 font-bold shadow-md shadow-amber-500/30'
+                      ? 'bg-amber-400 text-zinc-950 font-bold shadow-lg shadow-amber-400/35'
                       : isPast
-                      ? 'text-zinc-600 cursor-not-allowed opacity-40'
+                      ? 'text-white/25 cursor-not-allowed'
                       : isToday
-                      ? 'border border-amber-500 text-amber-400 hover:bg-zinc-800'
-                      : 'text-zinc-300 hover:bg-zinc-800 hover:text-amber-400'
+                      ? 'border border-amber-300/80 text-amber-300 hover:bg-white/15'
+                      : 'text-white/85 hover:bg-white/18 hover:text-white'
                   }`}
                 >
                   {day}
