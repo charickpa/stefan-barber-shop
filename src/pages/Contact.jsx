@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePageSEO } from '../hooks/usePageSEO';
+import { SHOP_BRANCHES } from '../data/branchesAndReviews';
 
 export default function Contact() {
   const { lang, t } = useLanguage();
@@ -122,6 +123,67 @@ export default function Contact() {
                 🗺️ {lang === 'en' ? "Open in Google Maps" : "เปิดแผนที่ใน Google Maps"}
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* ALL 5 BRANCHES DIRECTORY */}
+        <div className="mt-16 pt-12 border-t border-white/15">
+          <div className="text-center mb-10">
+            <span className="inline-flex items-center gap-1.5 vision-glass-subtle text-amber-300 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-3">
+              <span>📍</span>
+              <span>{lang === 'en' ? '5 LOCATIONS IN PHUKET' : 'ครบทั้ง 5 สาขาในภูเก็ต'}</span>
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+              {lang === 'en' ? 'All Stefan Barber Shop Branches' : 'สาขาทั้งหมดของ Stefan Barber Shop'}
+            </h2>
+            <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto">
+              {lang === 'en'
+                ? 'Choose the branch nearest to you across Bangtao, Choeng Thale, Lagoon Road, and Thalang.'
+                : 'เลือกใช้บริการสาขาที่ใกล้คุณได้ทั้งย่านหาดบางเทา เชิงทะเล ถนนลากูน และเทพกระษัตรี ถลาง'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SHOP_BRANCHES.map((branch) => (
+              <div
+                key={branch.id}
+                className="vision-glass vision-card-hover rounded-[26px] p-6 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <span className="vision-glass-subtle text-amber-300 text-xs font-bold px-3 py-1 rounded-full">
+                      {lang === 'en' ? branch.shortNameEn : branch.shortNameTh}
+                    </span>
+                    <span className="text-xs font-semibold text-white/85 whitespace-nowrap">
+                      ★ {branch.rating} ({branch.reviewsCount})
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-white mb-2 leading-snug">
+                    {branch.name}
+                  </h3>
+                  <p className="text-white/70 text-xs sm:text-sm leading-relaxed">
+                    📍 {lang === 'en' ? branch.addressEn : branch.addressTh}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/15">
+                  <a
+                    href={`tel:${branch.tel}`}
+                    className="vision-pill-glass px-3.5 py-1.5 rounded-full text-xs font-semibold"
+                  >
+                    📞 {branch.phone}
+                  </a>
+                  <a
+                    href={branch.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="vision-pill-accent px-3.5 py-1.5 rounded-full text-xs font-bold"
+                  >
+                    Google Maps ↗
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

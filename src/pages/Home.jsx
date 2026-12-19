@@ -3,6 +3,10 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
 import { usePageSEO } from "../hooks/usePageSEO";
 import BookingSection from "../components/BookingSection";
+import {
+  GOOGLE_REVIEW_PHOTOS,
+  getBranchById,
+} from "../data/branchesAndReviews";
 
 // AnimatedCounter Component
 function AnimatedCounter({ end, decimals = 0, duration = 2000, suffix = "" }) {
@@ -300,7 +304,7 @@ export default function Home() {
 
           <div>
             <div className="text-3xl sm:text-4xl font-bold text-amber-300 mb-1">
-              <AnimatedCounter end={3} />
+              <AnimatedCounter end={5} />
             </div>
             <div className="text-white/70 text-xs sm:text-sm">
               {lang === "en" ? "Locations in Phuket" : "สาขาในภูเก็ต"}
@@ -472,6 +476,70 @@ export default function Home() {
           </div>
         </div>
 
+        {/* ภาพจริงจาก Google Reviews ทั้ง 5 สาขา (Highlight 1 ภาพต่อสาขา) */}
+        <div className="max-w-7xl mx-auto px-4 mt-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 vision-glass-subtle text-amber-300 text-xs font-semibold px-3.5 py-1 rounded-full mb-2">
+                <span>📸</span>
+                <span>
+                  {lang === "en"
+                    ? "VERIFIED PHOTOS · 5 BRANCHES"
+                    : "ภาพรีวิวจริง · ครบทั้ง 5 สาขา"}
+                </span>
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white">
+                {lang === "en"
+                  ? "Real Google Review Photos Across All 5 Branches"
+                  : "ภาพผลงานจริงจาก Google Reviews ทั้ง 5 สาขาในภูเก็ต"}
+              </h3>
+            </div>
+            <Link
+              to="/gallery"
+              className="vision-pill-accent px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-center shrink-0"
+            >
+              {lang === "en"
+                ? `View All ${GOOGLE_REVIEW_PHOTOS.length} Photos →`
+                : `ดูภาพรีวิวทั้งหมด (${GOOGLE_REVIEW_PHOTOS.length} ภาพ) →`}
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {GOOGLE_REVIEW_PHOTOS.filter((p) => p.featured).map((photo) => {
+              const branch = getBranchById(photo.branchId);
+              return (
+                <Link
+                  key={photo.id}
+                  to="/gallery"
+                  className="group vision-glass vision-card-hover rounded-[24px] p-2.5 flex flex-col"
+                >
+                  <div className="relative h-48 sm:h-56 rounded-[18px] overflow-hidden border border-white/15">
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/reviews/${photo.file}`}
+                      alt={lang === "en" ? photo.altEn : photo.altTh}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                    <span className="absolute bottom-2.5 left-2.5 right-2.5 text-[11px] font-bold text-amber-300 truncate">
+                      {lang === "en" ? branch.shortNameEn : branch.shortNameTh}
+                    </span>
+                  </div>
+                  <div className="px-1.5 pt-2.5 pb-0.5">
+                    <p className="text-xs font-semibold text-white line-clamp-1 group-hover:text-amber-300 transition">
+                      {lang === "en" ? photo.titleEn : photo.titleTh}
+                    </p>
+                    <p className="text-[11px] text-white/55 mt-0.5 truncate">
+                      ★ {branch.rating} · {photo.reviewer}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+
         {/* ปุ่มดูรีวิวทั้งหมดด้านล่าง */}
         <div className="text-center mt-10">
           <a
@@ -483,8 +551,8 @@ export default function Home() {
             <span>📍</span>
             <span>
               {lang === "en"
-                ? "View All Branches & Reviews on Google"
-                : "ดูทุกสาขาและรีวิวทั้งหมดบน Google"}
+                ? "View All 5 Branches & Reviews on Google"
+                : "ดูทั้ง 5 สาขาและรีวิวทั้งหมดบน Google"}
             </span>
           </a>
         </div>
