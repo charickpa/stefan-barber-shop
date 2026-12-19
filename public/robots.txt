@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://charickpa.github.io/stefan-barber-shop/sitemap.xml

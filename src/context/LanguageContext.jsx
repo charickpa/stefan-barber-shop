@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const translations = {
   en: {
@@ -117,9 +117,30 @@ const translations = {
 
 const LanguageContext = createContext();
 
-// 1. เพิ่ม export หน้า LanguageProvider
+// 1. เพิ่ม export หน้า LanguageProvider (ค่าเริ่มต้นเป็นภาษาไทยเพื่อรองรับการค้นหา Google ในไทย เช่น ตัดผมภูเก็ต)
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('en');
+  const [lang, setLang] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      if (urlLang === 'en' || urlLang === 'th') return urlLang;
+
+      const saved = localStorage.getItem('stefan_lang');
+      if (saved === 'en' || saved === 'th') return saved;
+    } catch {
+      // Ignore storage access errors
+    }
+    return 'th';
+  });
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      localStorage.setItem('stefan_lang', lang);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [lang]);
 
   const toggleLanguage = () => {
     setLang((prev) => (prev === 'en' ? 'th' : 'en'));

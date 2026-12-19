@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://charickpa.github.io/stefan-barber-shop/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/HC.jpg</image:loc>
+      <image:title>ร้านตัดผมภูเก็ต Stefan Master Club - ตัดผมชาย สกินเฟด (Men's Haircut &amp; Skin Fade Phuket)</image:title>
+      <image:caption>บริการตัดผมชายและสกินเฟดโดยช่างมืออาชีพ ย่านหาดบางเทา เชิงทะเล ภูเก็ต</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/hero-bg.jpg</image:loc>
+      <image:title>Stefan Master Club Phuket - บาร์เบอร์ช็อปพรีเมียม ภูเก็ต</image:title>
+      <image:caption>บรรยากาศร้านตัดผมชายพรีเมียมในภูเก็ต ย่านบางเทาและสุรินทร์</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/beard.jpg</image:loc>
+      <image:title>โกนหนวดและตกแต่งเครา ผ้าร้อน - ร้านตัดผมภูเก็ต (Beard Trim &amp; Hot Towel Phuket)</image:title>
+      <image:caption>บริการโกนหนวด แต่งทรงเครา และประคบผ้าร้อนที่ Stefan Master Club ภูเก็ต</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/combo.jpg</image:loc>
+      <image:title>แพ็กเกจตัดผมและแต่งหนวดเครา ภูเก็ต (Haircut &amp; Beard Combo Phuket)</image:title>
+      <image:caption>บริการตัดผมพร้อมตกแต่งหนวดเคราครบชุด ย่านบางเทา ภูเก็ต</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/lss.jpg</image:loc>
+      <image:title>ตัดผมยาวชายด้วยกรรไกร ภูเก็ต (Long Hair Scissor Cut Phuket)</image:title>
+      <image:caption>เทคนิคตัดผมยาวชายด้วยกรรไกรโดยช่างผู้เชี่ยวชาญในภูเก็ต</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/kids.jpg</image:loc>
+      <image:title>ตัดผมเด็ก ภูเก็ต (Kids Haircut Bangtao Phuket)</image:title>
+      <image:caption>บริการตัดผมเด็กอย่างอ่อนโยนที่ Stefan Master Club บางเทา ภูเก็ต</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/head-shave.jpg</image:loc>
+      <image:title>โกนศีรษะผ้าร้อน ภูเก็ต (Head Shave Phuket)</image:title>
+      <image:caption>บริการโกนศีรษะเรียบเนียนพร้อมผ้าร้อนที่ร้านตัดผมภูเก็ต</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://charickpa.github.io/stefan-barber-shop/images/styling.jpg</image:loc>
+      <image:title>สระผมและเซ็ตทรงชาย ภูเก็ต (Shampoo &amp; Styling Phuket)</image:title>
+      <image:caption>บริการสระผม นวดศีรษะ และเซ็ตทรงชายพรีเมียมในภูเก็ต</image:caption>
+    </image:image>
+  </url>
+</urlset>

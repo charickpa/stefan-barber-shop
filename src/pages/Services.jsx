@@ -1,8 +1,21 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function Services() {
   const { lang } = useLanguage();
+
+  usePageSEO({
+    title:
+      lang === 'en'
+        ? 'Services & Pricing | Stefan Master Club Barber Shop Phuket (Bangtao)'
+        : 'บริการและราคาตัดผมชายภูเก็ต | Stefan Master Club บางเทา-สุรินทร์',
+    description:
+      lang === 'en'
+        ? 'View men haircut prices in Phuket at Stefan Master Club Bangtao: Haircut 700 THB, Haircut & Wash 900 THB, Beard Trim 300 THB, Combo 1,000 THB, Kids Cut & Coloring.'
+        : 'เช็คราคาตัดผมในภูเก็ต ร้าน Stefan Master Club บางเทา ตัดผมชาย 700 บาท ตัด+สระ 900 บาท โกนหนวดแต่งเครา 300 บาท แพ็กเกจ 1,000 บาท ตัดผมเด็ก ทำสีและไฮไลท์',
+  });
 
   // รายการบริการพร้อมราคาจากช่องที่ 2 ในรูปภาพ
   const servicesList = [
@@ -63,7 +76,7 @@ export default function Services() {
       time: "30 mins"
     },
     {
-      title: lang === 'en' ? "Nose or Ear Wax" : "แว็กซ์ขนหู / ขนนกจมูก",
+      title: lang === 'en' ? "Nose or Ear Wax" : "แว็กซ์ขนหู / ขนจมูก",
       desc: lang === 'en' 
         ? "Quick and gentle waxing service for ear or nose hair removal." 
         : "บริการแว็กซ์กำจัดขนหูหรือขนจมูกอย่างอ่อนโยนและรวดเร็ว",
@@ -105,12 +118,12 @@ export default function Services() {
             STEFAN MASTER CLUB
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            {lang === 'en' ? "Services & Pricing" : "บริการ & อัตราค่าบริการ"}
+            {lang === 'en' ? "Barber Services & Pricing in Phuket" : "บริการและราคาตัดผมชายภูเก็ต"}
           </h1>
           <p className="text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
             {lang === 'en' 
-              ? "Professional male grooming services with premium standards and attention to detail."
-              : "บริการตัดผมและดูแลบุคลิกภาพชายด้วยมาตรฐานพรีเมียมและความประณีตในทุกขั้นตอน"}
+              ? "Professional men's haircut, skin fade, beard grooming, and hair coloring in Bangtao & Cherngtalay, Phuket."
+              : "บริการตัดผมชายในภูเก็ต ย่านบางเทา-สุรินทร์-เชิงทะเล ตัดผมสกินเฟด โกนหนวดผ้าร้อน ทำสีผม ด้วยมาตรฐานพรีเมียม"}
           </p>
         </div>
 
@@ -154,12 +167,20 @@ export default function Services() {
               ? "Call us to reserve your slot in advance to avoid waiting." 
               : "โทรสำรองคิวก่อนเข้าใช้บริการเพื่อความสะดวกและไม่ต้องรอคอย"}
           </p>
-          <a
-            href="tel:0802210009"
-            className="inline-block bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-8 py-3.5 rounded-xl transition duration-300 shadow-lg shadow-amber-500/10"
-          >
-            📞 080-221-0009
-          </a>
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
+            <Link
+              to="/booking"
+              className="inline-block bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-8 py-3.5 rounded-xl transition duration-300 shadow-lg shadow-amber-500/10"
+            >
+              📅 {lang === 'en' ? "Book Online Now" : "จองคิวออนไลน์"}
+            </Link>
+            <a
+              href="tel:0802210009"
+              className="inline-block bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-bold px-8 py-3.5 rounded-xl transition duration-300"
+            >
+              📞 080-221-0009
+            </a>
+          </div>
         </div>
       </div>
     </div>

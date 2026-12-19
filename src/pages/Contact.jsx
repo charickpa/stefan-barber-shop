@@ -1,8 +1,20 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function Contact() {
   const { lang, t } = useLanguage();
+
+  usePageSEO({
+    title:
+      lang === 'en'
+        ? 'Contact & Location | Stefan Master Club Barber Shop Bangtao Phuket'
+        : 'ติดต่อและแผนที่ร้านตัดผมภูเก็ต | Stefan Master Club หาดบางเทา เชิงทะเล',
+    description:
+      lang === 'en'
+        ? 'Visit Stefan Master Club Barber Shop at 322 Moo 2 Srisoontorn Rd, Bangtao Beach, Cherngtalay, Phuket. Call 080-221-0009. Open daily.'
+        : 'ที่อยู่และแผนที่ร้านตัดผมภูเก็ต Stefan Master Club 322 หมู่ 2 ถ.ศรีสุนทร หาดบางเทา ต.เชิงทะเล อ.ถลาง จ.ภูเก็ต โทร 080-221-0009 เปิดบริการทุกวัน',
+  });
 
   // สร้าง URL ค้นหา Google Maps อัตโนมัติจากชื่อร้านและที่อยู่
   const mapSearchUrl = "https://maps.google.com/maps?q=322%20Moo%202%20Srisoontorn%20Road%20Bangtao%20Beach%20Cherngtalay%20Thalang%20Phuket&t=&z=16&ie=UTF8&iwloc=&output=embed";

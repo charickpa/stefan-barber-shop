@@ -1,18 +1,38 @@
 import React from "react";
 import { useLanguage } from "../context/LanguageContext";
+import { usePageSEO } from "../hooks/usePageSEO";
 
 export default function Gallery() {
   const { lang } = useLanguage();
 
-  // รายการผลงาน gallery ตรงตาม 9 รายการในหน้า Services
+  usePageSEO({
+    title:
+      lang === "en"
+        ? "Haircut Gallery & Portfolio | Stefan Master Club Barber Shop Phuket"
+        : "ผลงานทรงผมชาย สกินเฟด โกนหนวด | ร้านตัดผมภูเก็ต Stefan Master Club",
+    description:
+      lang === "en"
+        ? "Browse real men's haircut, skin fade, beard grooming, and styling portfolio from Stefan Master Club Barber Shop in Bangtao, Phuket."
+        : "รวมผลงานตัดผมชาย ทรงสกินเฟด ตัดผมยาวชาย โกนหนวดแต่งเครา และตัดผมเด็ก จากช่างมืออาชีพร้านตัดผมภูเก็ต Stefan Master Club บางเทา",
+  });
+
+  // รายการผลงาน gallery พร้อมคำอธิบายภาพ (alt) สำหรับ SEO
   const galleryItems = [
     {
       title: lang === "en" ? "Haircut" : "ตัดผมแต่งทรง",
+      alt:
+        lang === "en"
+          ? "Men's Haircut and Skin Fade at Stefan Master Club Barber Shop Phuket"
+          : "ผลงานตัดผมชายและสกินเฟด ร้านตัดผมภูเก็ต Stefan Master Club บางเทา",
       category: "Haircut",
       img: `${import.meta.env.BASE_URL}images/HC.jpg`
     },
     {
       title: lang === "en" ? "Beard Grooming" : "โกนหนวด & ตกแต่งเครา",
+      alt:
+        lang === "en"
+          ? "Beard Trim and Hot Towel Shave in Bangtao Phuket"
+          : "บริการโกนหนวดและตกแต่งเคราผ้าร้อน ร้านตัดผมในภูเก็ต บางเทา",
       category: "Beard",
       img: `${import.meta.env.BASE_URL}images/beard.jpg`,
     },
@@ -21,6 +41,10 @@ export default function Gallery() {
         lang === "en"
           ? "Haircut & Beard Combo"
           : "แพ็กเกจ ตัดผม + แต่งหนวดเครา",
+      alt:
+        lang === "en"
+          ? "Haircut and Beard Grooming Package Phuket Barber Shop"
+          : "แพ็กเกจตัดผมชายพร้อมแต่งหนวดเครา บาร์เบอร์ภูเก็ต Stefan Master Club",
       category: "Combo",
       img: `${import.meta.env.BASE_URL}images/combo.jpg`,
     },
@@ -29,26 +53,46 @@ export default function Gallery() {
         lang === "en"
           ? "Long Hair Scissor Cut & Beard"
           : "ตัดผมยาวด้วยกรรไกร + แต่งหนวดเครา",
+      alt:
+        lang === "en"
+          ? "Men's Long Hair Scissor Cut and Beard Styling in Phuket"
+          : "ตัดผมยาวชายด้วยกรรไกรและตกแต่งเครา ร้านตัดผมชายภูเก็ต",
       category: "Scissor Cut",
       img: `${import.meta.env.BASE_URL}images/lss.jpg`
     },
     {
       title: lang === "en" ? "Kids Haircut" : "ตัดผมเด็ก",
+      alt:
+        lang === "en"
+          ? "Kids Haircut at Stefan Master Club Bangtao Phuket"
+          : "บริการตัดผมเด็ก ภูเก็ต ย่านหาดบางเทา เชิงทะเล",
       category: "Kids",
       img: `${import.meta.env.BASE_URL}images/kids.jpg`,
     },
     {
       title: lang === "en" ? "Head Shave" : "โกนหัว (Head Shave)",
+      alt:
+        lang === "en"
+          ? "Hot Towel Head Shave Service at Barber Shop Phuket"
+          : "บริการโกนศีรษะพร้อมผ้าร้อน ร้านตัดผมภูเก็ต Stefan Master Club",
       category: "Shave",
       img: `${import.meta.env.BASE_URL}images/head-shave.jpg`,
     },
     {
-      title: lang === "en" ? "Nose or Ear Wax" : "แว็กซ์ขนหู / ขนนกจมูก",
+      title: lang === "en" ? "Nose or Ear Wax" : "แว็กซ์ขนหู / ขนจมูก",
+      alt:
+        lang === "en"
+          ? "Gentle Nose and Ear Wax Grooming in Phuket"
+          : "บริการแว็กซ์ขนหูและขนจมูก ร้านบาร์เบอร์ภูเก็ต บางเทา",
       category: "Grooming",
       img: `${import.meta.env.BASE_URL}images/wax.jpg`,
     },
     {
       title: lang === "en" ? "Shampoo & Styling" : "สระผม & เซ็ตทรง",
+      alt:
+        lang === "en"
+          ? "Men's Hair Wash and Styling at Stefan Master Club Phuket"
+          : "บริการสระผม นวดศีรษะ และเซ็ตทรงชาย ภูเก็ต",
       category: "Styling",
       img: `${import.meta.env.BASE_URL}images/styling.jpg`,
     },
@@ -82,7 +126,9 @@ export default function Gallery() {
               <div className="relative h-72 overflow-hidden">
                 <img
                   src={item.img}
-                  alt={item.title}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-80 group-hover:opacity-60 transition" />

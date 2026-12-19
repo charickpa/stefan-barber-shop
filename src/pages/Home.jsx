@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
+import { usePageSEO } from "../hooks/usePageSEO";
 import BookingSection from "../components/BookingSection";
 
 // AnimatedCounter Component
@@ -33,6 +34,60 @@ function AnimatedCounter({ end, decimals = 0, duration = 2000, suffix = "" }) {
 
 export default function Home() {
   const { lang, t } = useLanguage();
+
+  usePageSEO({
+    title:
+      lang === "en"
+        ? "Stefan Master Club | Best Barber Shop in Phuket (Bangtao & Surin Haircut)"
+        : "ร้านตัดผมภูเก็ต Stefan Master Club | ตัดผมชาย บาร์เบอร์บางเทา Phuket Barber Shop",
+    description:
+      lang === "en"
+        ? "Premium men's barber shop in Bangtao, Surin & Cherngtalay, Phuket. Expert skin fades, Afro hair, hot towel beard trim, and online booking. 4.9★ Google Rating."
+        : "Stefan Master Club ร้านตัดผมภูเก็ต ตัดผมชายในภูเก็ต ย่านหาดบางเทา สุรินทร์ เชิงทะเล บริการตัดผมสกินเฟด (Skin Fade) ผมแอฟโร โกนหนวดผ้าร้อน ทำสีผม โดยช่างมืออาชีพ รีวิว 4.9 ดาว จองคิวออนไลน์ได้ทันที",
+  });
+
+  // คำถามที่พบบ่อย (ตรงกับ FAQPage Schema ใน index.html)
+  const faqItems = [
+    {
+      q_th: "ร้านตัดผม Stefan Master Club ภูเก็ต ตั้งอยู่ที่ไหน?",
+      a_th: "ร้านตั้งอยู่ที่ 322 หมู่ 2 ถนนศรีสุนทร หาดบางเทา ตำบลเชิงทะเล อำเภอถลาง จังหวัดภูเก็ต 83110 เดินทางสะดวกจากหาดบางเทา หาดสุรินทร์ ลากูน่า และโซนเชิงทะเล",
+      q_en: "Where is Stefan Master Club Barber Shop located in Phuket?",
+      a_en: "We are located at 322 Moo 2, Srisoontorn Road, Bangtao Beach, Cherngtalay, Thalang, Phuket 83110—conveniently accessible from Bangtao, Surin Beach, Laguna, and Cherngtalay.",
+    },
+    {
+      q_th: "ตัดผมในภูเก็ตที่ Stefan Master Club ราคาเท่าไหร่?",
+      a_th: "บริการตัดผมชายเริ่มต้น 700 บาท, ตัดผมพร้อมสระ 900 บาท, โกนหนวดและตกแต่งเครา 300 บาท, แพ็กเกจตัดผม+แต่งเครา 1,000 บาท, ตัดผมเด็ก 500 บาท และทำสีผม/ไฮไลท์เริ่มต้น 2,500 บาท",
+      q_en: "How much does a haircut cost at Stefan Master Club Phuket?",
+      a_en: "Men's haircuts start at 700 THB, Haircut + Wash is 900 THB, Beard Grooming is 300 THB, Haircut & Beard Combo is 1,000 THB, Kids Haircut is 500 THB, and Hair Color/Highlights start at 2,500 THB.",
+    },
+    {
+      q_th: "ร้านเปิดบริการวันไหนและเวลาใดบ้าง?",
+      a_th: "เปิดบริการทุกวัน โดยวันเสาร์ถึงวันพฤหัสบดี เปิด 10:00 - 19:00 น. และวันศุกร์ เปิด 14:00 - 19:00 น.",
+      q_en: "What are your opening hours?",
+      a_en: "We are open daily: Saturday to Thursday from 10:00 AM - 7:00 PM, and Friday from 2:00 PM - 7:00 PM.",
+    },
+    {
+      q_th: "ต้องจองคิวล่วงหน้าไหม หรือสามารถ Walk-in เข้ามาตัดผมได้เลย?",
+      a_th: "สามารถจองคิวออนไลน์ผ่านหน้าเว็บไซต์ได้ตลอด 24 ชั่วโมง หรือโทรจองที่ 080-221-0009 เพื่อเลือกช่างและเวลาที่สะดวก และทางร้านยังยินดีต้อนรับลูกค้า Walk-in ด้วยครับ",
+      q_en: "Do I need an appointment or do you accept walk-ins?",
+      a_en: "You can easily book online 24/7 right on our website or call 080-221-0009 to reserve your preferred barber and time slot. Walk-in clients are also welcome!",
+    },
+    {
+      q_th: "รับตัดผมทรง Skin Fade, ผมแอฟโร (Afro Hair) หรือผมยาวไหม?",
+      a_th: "รับครับ ช่างของ Stefan Master Club มีประสบการณ์กว่า 10 ปี เชี่ยวชาญทั้งทรง Skin Fade, ผมแอฟโร (Afro Hair), ตัดผมยาวด้วยกรรไกร, โกนหนวดผ้าร้อน และเซ็ตทรงทุกสไตล์",
+      q_en: "Do you specialize in Skin Fades, Afro Hair, and Scissor Cuts?",
+      a_en: "Yes! Our barbers have over 10 years of experience specializing in sharp Skin Fades, Afro Hair, long hair scissor cuts, hot towel shaves, and modern grooming.",
+    },
+  ];
+
+  const serviceAreas = [
+    { th: "หาดบางเทา", en: "Bangtao Beach" },
+    { th: "หาดสุรินทร์", en: "Surin Beach" },
+    { th: "เชิงทะเล", en: "Cherngtalay" },
+    { th: "ลากูน่า ภูเก็ต", en: "Laguna Phuket" },
+    { th: "อ.ถลาง", en: "Thalang" },
+    { th: "ภูเก็ต", en: "Phuket" },
+  ];
 
   // ข้อมูลรีวิว Google Maps จริงจากลูกค้า (ครบทั้ง 12 รีวิว)
   const googleReviews = [
@@ -179,24 +234,24 @@ export default function Home() {
             <span>✨</span>
             <span>
               {lang === "en"
-                ? "Premium Barber Experience in Bangtao & Surin"
-                : "ยกระดับประสบการณ์ตัดผมพรีเมียม ย่านบางเทา & สุรินทร์"}
+                ? "Premium Barber Shop in Phuket · Bangtao & Surin"
+                : "ร้านตัดผมชายพรีเมียมในภูเก็ต · ย่านหาดบางเทา & สุรินทร์"}
             </span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight uppercase">
             {lang === "en" ? (
               <>
-                Master Barbering <br />
+                Best Barber Shop in Phuket <br />
                 <span className="text-amber-500 drop-shadow-md">
                   Crafted For Perfection
                 </span>
               </>
             ) : (
               <>
-                ศิลปะการตัดผมชาย <br />
+                ร้านตัดผมภูเก็ต ระดับพรีเมียม <br />
                 <span className="text-amber-500 drop-shadow-md">
-                  ประณีตไร้ที่ติทุกรายละเอียด
+                  Stefan Master Club
                 </span>
               </>
             )}
@@ -204,8 +259,8 @@ export default function Home() {
 
           <p className="text-zinc-300 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed font-light">
             {lang === "en"
-              ? "Specializing in Fades, Afro Hair, Beard Trim, and Classic Cuts. Exceptional service with professional barbers."
-              : "เชี่ยวชาญด้าน Fade, Afro Hair, จัดแต่งหนวดเครา และทรงผมคลาสสิก พร้อมบริการระดับมืออาชีพ"}
+              ? "Top-rated men's haircut in Phuket (Bangtao, Surin & Cherngtalay). Specializing in Skin Fades, Afro Hair, Beard Trim, and Classic Cuts with master barbers."
+              : "บริการตัดผมชายในภูเก็ต ย่านบางเทา สุรินทร์ เชิงทะเล และลากูน่า เชี่ยวชาญทรง Skin Fade, ผมแอฟโร (Afro Hair), โกนหนวดผ้าร้อน และเซ็ตทรงโดยช่างมืออาชีพ"}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
@@ -418,7 +473,106 @@ export default function Home() {
       {/* 5. ONLINE BOOKING SECTION */}
       <BookingSection />
 
-      {/* 6. CALL TO ACTION (CTA) SECTION */}
+      {/* 6. ABOUT & LOCAL SERVICE AREAS (LOCAL SEO SECTION) */}
+      <section className="py-20 px-4 max-w-6xl mx-auto border-t border-zinc-800/80">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="inline-block bg-amber-500/10 text-amber-400 border border-amber-500/30 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase mb-4">
+              {lang === "en" ? "Why Choose Us in Phuket" : "ทำไมต้องตัดผมที่ Stefan Master Club ภูเก็ต"}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 leading-snug">
+              {lang === "en"
+                ? "Trusted Barber Shop in Bangtao, Surin & Cherngtalay"
+                : "ร้านตัดผมชายในภูเก็ตที่ลูกค้าไว้วางใจกว่า 10 ปี"}
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+              {lang === "en"
+                ? "Whether you live in Phuket or are visiting Bangtao, Surin, or Laguna, Stefan Master Club delivers sharp Skin Fades, Afro hair styling, scissor cuts, and hot towel beard grooming in a clean, welcoming shop on Srisoontorn Road."
+                : "ไม่ว่าคุณจะมองหาร้านตัดผมภูเก็ตสำหรับตัดทรงสกินเฟด (Skin Fade) ตัดผมสไตล์คลาสสิก ผมแอฟโร โกนหนวดผ้าร้อน หรือทำสีผม ทีมช่างของ Stefan Master Club พร้อมดูแลด้วยอุปกรณ์สะอาดผ่านการฆ่าเชื้อและผลิตภัณฑ์เกรดพรีเมียม เดินทางง่ายใจกลางย่านบางเทา-เชิงทะเล"}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {serviceAreas.map((area, idx) => (
+                <span
+                  key={idx}
+                  className="bg-zinc-900 border border-zinc-800 text-zinc-300 text-xs font-medium px-3 py-1.5 rounded-lg"
+                >
+                  📍 {lang === "en" ? area.en : `${area.th} (${area.en})`}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+              <div className="text-amber-500 text-2xl mb-3">💈</div>
+              <h3 className="font-bold text-zinc-100 mb-2">{t("proBarbers")}</h3>
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                {t("proBarbersDesc")}
+              </p>
+            </div>
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+              <div className="text-amber-500 text-2xl mb-3">🧴</div>
+              <h3 className="font-bold text-zinc-100 mb-2">{t("qualityProducts")}</h3>
+              <p className="text-zinc-400 text-sm leading-relaxed">
+                {t("qualityProductsDesc")}
+              </p>
+            </div>
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:col-span-2">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h3 className="font-bold text-amber-400 text-sm uppercase tracking-wider mb-1">
+                    📍 {lang === "en" ? "Shop Address & Hours" : "ที่ตั้งร้านและเวลาเปิดทำการ"}
+                  </h3>
+                  <p className="text-zinc-300 text-sm">{t("address")}</p>
+                  <p className="text-zinc-400 text-xs mt-1">
+                    {t("satThuHours")} · {t("friHours")}
+                  </p>
+                </div>
+                <Link
+                  to="/contact"
+                  className="shrink-0 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-400 font-semibold px-4 py-2.5 rounded-xl text-xs text-center transition"
+                >
+                  {lang === "en" ? "View Map →" : "ดูแผนที่ร้าน →"}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FAQ SECTION (MATCHES FAQPAGE SCHEMA FOR GOOGLE RICH RESULTS) */}
+      <section className="py-20 px-4 max-w-4xl mx-auto border-t border-zinc-800/80">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-3">
+            {t("faqTitle")}
+          </h2>
+          <p className="text-zinc-400 text-sm sm:text-base">
+            {t("faqSub")}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqItems.map((item, idx) => (
+            <details
+              key={idx}
+              open={idx === 0}
+              className="group bg-zinc-900 border border-zinc-800 rounded-2xl p-5 open:border-amber-500/40 transition"
+            >
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-zinc-100 text-base">
+                <span>{lang === "en" ? item.q_en : item.q_th}</span>
+                <span className="text-amber-500 text-xl font-normal transition-transform duration-200 group-open:rotate-45 shrink-0">
+                  +
+                </span>
+              </summary>
+              <p className="text-zinc-400 text-sm leading-relaxed mt-3 pt-3 border-t border-zinc-800/80">
+                {lang === "en" ? item.a_en : item.a_th}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. CALL TO ACTION (CTA) SECTION */}
       <section className="py-20 px-4 max-w-5xl mx-auto text-center border-t border-zinc-800/80">
         <div className="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-800 p-10 sm:p-16 rounded-3xl shadow-2xl relative overflow-hidden">
           <div className="relative z-10">

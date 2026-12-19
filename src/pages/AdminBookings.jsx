@@ -3,9 +3,16 @@ import { Link } from 'react-router-dom';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { sendAdminConfirmedToCustomer } from '../lib/emailService';
 import { useLanguage } from '../context/LanguageContext';
+import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function AdminBookings() {
   const { lang } = useLanguage();
+
+  usePageSEO({
+    title: 'Admin Booking Management | Stefan Master Club Phuket',
+    description: 'Internal booking management dashboard.',
+    noIndex: true,
+  });
 
   // ระบบตรวจสอบสิทธิ์ด้วยรหัสผ่านผู้ดูแลระบบ
   const DEFAULT_PIN = import.meta.env.VITE_ADMIN_PIN || 'Stefan0987';
